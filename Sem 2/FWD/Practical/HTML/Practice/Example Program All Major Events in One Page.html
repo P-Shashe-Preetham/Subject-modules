@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Event Handling Demo</title>
+<style>
+body{
+ font-family: Arial;
+ text-align:center;
+ margin-top:40px;
+}
+.box{
+ width:250px;
+ height:120px;
+ background:lightblue;
+ line-height:120px;
+ margin:20px auto;
+ font-weight:bold;
+}
+input, select{
+ padding:8px;
+ margin:10px;
+}
+</style>
+<script>
+function buttonClicked(){
+ document.getElementById("msg").innerHTML = "Button Clicked!";
+}
+function typing(){
+ let text = document.getElementById("name").value;
+ document.getElementById("live").innerHTML = "You are typing: " + text;
+}
+function colorChanged(){
+ let c = document.getElementById("color").value;
+ document.body.style.background = c;
+}
+function formSubmit(){
+ alert("Form Submitted Successfully!");
+ return false;
+}
+function mouseIn(){
+ document.getElementById("box").style.background = "orange";
+ document.getElementById("box").innerHTML = "Mouse Over Me";
+}
+function mouseOut(){
+ document.getElementById("box").style.background = "lightblue";
+ document.getElementById("box").innerHTML = "Mouse Left";
+}
+</script>
+</head>
+<body>
+<h2>JavaScript Event Handling</h2>
+<!-- CLICK EVENT -->
+<button onclick="buttonClicked()">Click Me</button>
+<p id="msg"></p>
+<!-- INPUT EVENT -->
+<input type="text" id="name" oninput="typing()" placeholder="Type your name">
+<p id="live"></p>
+<!-- CHANGE EVENT -->
+<select id="color" onchange="colorChanged()">
+<option value="white">White</option>
+<option value="lightgreen">Green</option>
+<option value="lightyellow">Yellow</option>
+<option value="lightpink">Pink</option>
+</select>
+<!-- MOUSE EVENTS -->
+<div id="box" class="box" onmouseover="mouseIn()" onmouseout="mouseOut()">
+Hover Here
+</div>
+<!-- SUBMIT EVENT -->
+<form onsubmit="return formSubmit()">
+<input type="text" placeholder="Enter Email" required>
+<br>
+<input type="submit" value="Submit Form">
+</form>
+</body>
+</html>

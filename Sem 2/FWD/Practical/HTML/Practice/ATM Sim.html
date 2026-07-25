@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ATM Simulation</title>
+</head>
+<body>
+
+<h2>ATM Machine</h2>
+<p id="output"></p>
+
+<script>
+let balance = 5000;  
+let history = "Initial Balance: ₹" + balance + "<br><br>";
+
+
+while(balance > 0){
+
+    let amount = prompt("Enter withdrawal amount:");
+
+    
+    if(amount === null){
+        history += "Transaction cancelled by user<br>";
+        break;
+    }
+
+    amount = Number(amount);
+
+    
+    if(amount <= 0 || isNaN(amount)){
+        alert("Enter valid amount!");
+        continue;
+    }
+
+    
+    if(amount > balance){
+        alert("Insufficient Balance!");
+        continue;
+    }
+
+    
+    balance -= amount;
+
+    history += "Withdrawn: ₹" + amount +
+               " | Remaining Balance: ₹" + balance + "<br>";
+
+    
+    if(balance === 0){
+        history += "<br><b>Your account balance is ZERO</b>";
+        alert("Account empty!");
+    }
+}
+
+document.getElementById("output").innerHTML = history;
+
+</script>
+
+</body>
+</html>

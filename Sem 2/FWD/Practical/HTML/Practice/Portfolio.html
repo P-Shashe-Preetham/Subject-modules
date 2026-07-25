@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shashe Preetham | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#fdf6e3; /* Creme */
+    color:#2c3e50;
+}
+
+nav{
+    position:fixed;
+    width:100%;
+    background:#cfe8ff; /* Light Blue */
+    padding:15px 0;
+    text-align:center;
+}
+
+nav a{
+    color:#2c3e50;
+    text-decoration:none;
+    margin:0 18px;
+    font-weight:500;
+}
+
+.hero{
+    height:100vh;
+    background:#e6f2ff; /* Very Light Blue */
+    color:#2c3e50;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.hero button{
+    margin-top:25px;
+    padding:10px 25px;
+    border:none;
+    background:#b3d9ff;
+    color:#2c3e50;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+section{
+    padding:90px 10%;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#4a90e2;
+}
+
+.profile{
+    background:#ffffff;
+    padding:25px;
+    border-radius:8px;
+    max-width:800px;
+    margin:auto;
+}
+
+.profile img{
+    width:180px;
+    border-radius:8px;
+    display:block;
+    margin:20px auto;
+}
+
+.skills-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+
+.skill-card{
+    background:#ffffff;
+    padding:20px;
+    width:160px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.cert-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.cert-card{
+    background:#ffffff;
+    padding:20px;
+    border-radius:8px;
+    text-align:center;
+    width:380px;
+}
+
+.cert-card img{
+    width:100%;
+    border-radius:8px;
+    margin-bottom:15px;
+}
+
+.cert-card h3{
+    color:#4a90e2;
+    margin-bottom:10px;
+}
+
+.view-btn{
+    display:inline-block;
+    margin-top:15px;
+    padding:8px 18px;
+    background:#b3d9ff;
+    color:#2c3e50;
+    border-radius:5px;
+    text-decoration:none;
+}
+
+.contact{
+    background:#e6f2ff;
+    color:#2c3e50;
+    text-align:center;
+    border-radius:8px;
+    padding:30px;
+    max-width:700px;
+    margin:auto;
+}
+
+.contact a{
+    color:#4a90e2;
+    text-decoration:none;
+}
+
+footer{
+    text-align:center;
+    padding:15px;
+    background:#cfe8ff;
+    color:#2c3e50;
+}
+
+@media(max-width:768px){
+    .hero h1{font-size:32px;}
+    .skills-container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#profile">Profile</a>
+    <a href="#skills">Skills</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="hero">
+    <div>
+        <h1>Shashe Preetham</h1>
+        <p>First Year CSE Student | Aspiring Software Developer</p>
+        <button onclick="document.getElementById('profile').scrollIntoView()">Explore</button>
+    </div>
+</section>
+
+<section id="profile">
+    <h2>Student Details</h2>
+    <div class="profile">
+        <p><b>Name:</b> Shashe Preetham</p>
+        <p><b>Registration Number:</b> 2520030534</p>
+        <p><b>Department:</b> CSE</p>
+        <p><b>Year:</b> First Year</p>
+        <img src="KLH.png" alt="KLH Campus">
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills-container">
+        <div class="skill-card">Java</div>
+        <div class="skill-card">DSA</div>
+        <div class="skill-card">C Programming</div>
+        <div class="skill-card">HTML</div>
+        <div class="skill-card">CSS</div>
+    </div>
+</section>
+
+<section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-container">
+        <div class="cert-card">
+            <img src="HTML Certificate.png" alt="HTML Essentials Certificate">
+            <h3>HTML Essentials</h3>
+            <p>
+                Issued by KL University Hyderabad<br>
+                Cisco Networking Academy<br>
+                Completion Date: Jan 27, 2026
+            </p>
+            <a href="HTML Certificate.png" target="_blank" class="view-btn">
+                View Certificate
+            </a>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Information</h2>
+    <div class="contact">
+        <p><b>Email:</b> shashepreetham1705@gmail.com</p>
+        <p><b>Phone:</b> 8499835471</p>
+        <p>
+            <a href="https://www.linkedin.com/in/shashe-preetham-8b4868377/" target="_blank">LinkedIn</a> |
+            <a href="https://github.com/P-Shashe-Preetham" target="_blank">GitHub</a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Shashe Preetham | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

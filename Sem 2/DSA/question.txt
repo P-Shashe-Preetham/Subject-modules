@@ -1,0 +1,31 @@
+Warehouse Order Processing System
+
+A large e-commerce warehouse processes thousands of orders every hour.
+
+Implement operations using data structures:
+
+
+Sort the order IDs
+Search for a given order ID
+Create a Linked List and insert all order IDs
+Delete the first element from the Linked List
+Stack operations (push all elements then pop)
+Queue operations (enqueue all then dequeue)
+Hashing to compute frequency
+
+
+Input Format
+
+N
+N integers
+K
+
+
+Output Format
+
+First element after sorting
+Index of K
+First element after Linked List deletion
+Stack top after pop
+Queue front after dequeue
+Frequency of K

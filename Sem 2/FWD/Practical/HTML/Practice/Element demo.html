@@ -1,0 +1,18 @@
+<html>
+<head>
+    <title>Get Element Demo</title>
+</head>
+<body>
+    <h1 id="demo">Get Element Demo</h1>
+    <button id="btn">Click me</button>
+    <script>
+        function change() {
+            document.getElementById("btn").addEventListener("click", changeText);
+        }
+        function changeText() {
+            document.getElementById("demo").innerHTML = "Fahhhhhhhh";
+        }
+        change();
+    </script>
+</body>
+</html>

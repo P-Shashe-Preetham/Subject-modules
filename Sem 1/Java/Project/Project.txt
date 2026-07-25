@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Billing & Finance Manager</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .tool-card { transition: transform 0.2s; }
+        .tool-card:hover { transform: translateY(-2px); }
+        /* Hide scrollbar for sidebar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Sidebar Collapse Styles */
+        #sidebar { transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .collapsed .nav-text { display: none; }
+        .collapsed .nav-section-title { display: none; }
+        .collapsed .nav-btn { justify-content: center; padding-left: 0; padding-right: 0; }
+        /* Helper to keep icons centered when collapsed */
+        .collapsed .fa-solid { margin: 0; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="w-64 bg-slate-900 text-white flex-shrink-0 hidden md:flex flex-col shadow-xl z-20">
+        <div class="h-16 flex items-center justify-between px-4 border-b border-slate-700">
+            <div class="flex items-center gap-3 overflow-hidden whitespace-nowrap">
+                <i class="fa-solid fa-wallet text-blue-400 text-2xl min-w-[24px]"></i>
+                <h1 class="text-lg font-bold tracking-wide nav-text">SmartFinance</h1>
+            </div>
+            <!-- Sidebar Toggle Button -->
+            <button onclick="toggleSidebar()" class="text-slate-400 hover:text-white focus:outline-none hidden md:block">
+                <i id="sidebar-toggle-icon" class="fa-solid fa-chevron-left"></i>
+            </button>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4 no-scrollbar">
+            <div class="px-4 mb-2 text-xs font-semibold text-slate-400 uppercase nav-section-title whitespace-nowrap">Modules</div>
+            
+            <button onclick="showSection('dashboard')" class="w-full text-left px-6 py-3 hover:bg-slate-800 flex items-center gap-3 transition-colors nav-btn text-blue-400 group" id="nav-dashboard">
+                <i class="fa-solid fa-gauge min-w-[20px] text-center"></i> <span class="nav-text">Dashboard</span>
+            </button>
+
+            <div class="px-4 mt-6 mb-2 text-xs font-semibold text-slate-400 uppercase nav-section-title whitespace-nowrap">Sales & Billing</div>
+            <button onclick="showSection('shopping-bill')" class="w-full text-left px-6 py-2 hover:bg-slate-800 flex items-center gap-3 transition-colors nav-btn group" id="nav-shopping-bill">
+                <i class="fa-solid fa-receipt min-w-[20px] text-center"></i> <span class="nav-text">Shopping Bill</span>
+            </button>
+            <button onclick="showSection('invoice-gst')" class="w-full text-left px-6 py-2 hover:bg-slate-800 flex items-center gap-3 transition-colors nav-btn group" id="nav-invoice-gst">
+                <i class="fa-solid fa-file-invoice-dollar min-w-[20px] text-center"></i> <span class="nav-text">Invoice & GST</span>
+            </button>
+            <button onclick="showSection('tip-calc')" class="w-full text-left px-6 py-2 hover:bg-slate-800 flex items-center gap-3 transition-colors nav-btn group" id="nav-tip-calc">
+                <i class="fa-solid fa-coins min-w-[20px] text-center"></i> <span class="nav-text">Tip Calculator</span>
+            </button>
+            <button onclick="showSection('currency-breakdown')" class="w-full text-left px-6 py-2 hover:bg-slate-800 flex items-center gap-3 transition-colors nav-btn group" id="nav-currency-breakdown">
+                <i class="fa-solid fa-money-bill-wave min-w-[20px] text-center"></i> <span class="nav-text">Currency Notes</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden fixed top-0 w-full bg-slate-900 text-white z-50 p-4 flex justify-between items-center shadow-md">
+        <div class="flex items-center gap-2">
+            <i class="fa-solid fa-wallet text-blue-400"></i>
+            <span class="font-bold">SmartFinance</span>
+        </div>
+        <button onclick="const s=document.getElementById('sidebar'); s.classList.toggle('hidden'); s.classList.toggle('absolute'); s.classList.toggle('h-full'); s.classList.toggle('z-40');" class="text-white">
+            <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-8 mt-14 md:mt-0 bg-slate-50 relative">
+        
+        <!-- Dashboard Landing -->
+        <section id="dashboard" class="section-view fade-in max-w-5xl mx-auto">
+            <header class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-800">Welcome back</h2>
+                <p class="text-slate-500">Select a tool from the sidebar to get started.</p>
+            </header>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div onclick="showSection('shopping-bill')" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer tool-card">
+                    <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-receipt text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Shopping Bill</h3>
+                    <p class="text-sm text-slate-500 mt-1">Generate itemized bills with date stamps.</p>
+                </div>
+                
+                <div onclick="showSection('invoice-gst')" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer tool-card">
+                    <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-file-invoice-dollar text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Invoice & GST</h3>
+                    <p class="text-sm text-slate-500 mt-1">Create invoices with tax and discounts.</p>
+                </div>
+
+                <div onclick="showSection('currency-breakdown')" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer tool-card">
+                    <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-money-bill-wave text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Currency Notes</h3>
+                    <p class="text-sm text-slate-500 mt-1">Calculate note denominations easily.</p>
+                </div>
+
+                <!-- Tip Calculator Added Here -->
+                <div onclick="showSection('tip-calc')" class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 cursor-pointer tool-card">
+                    <div class="w-12 h-12 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-coins text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg">Tip Calculator</h3>
+                    <p class="text-sm text-slate-500 mt-1">Calculate bill tips instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1. Shopping Bill Generator -->
+        <section id="shopping-bill" class="section-view hidden fade-in max-w-4xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-receipt text-blue-500"></i> Shopping Bill Generator</h2>
+            
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Customer Name</label>
+                        <input type="text" id="sb-name" class="w-full p-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Enter name">
+                    </div>
+                    <div class="flex items-end">
+                        <div class="text-sm text-slate-500 bg-slate-100 p-2 rounded-lg w-full text-center">
+                            Date: <span id="sb-date"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Item Input -->
+                <div class="bg-slate-50 p-4 rounded-lg mb-6 border border-slate-200">
+                    <h4 class="font-semibold mb-3 text-sm uppercase text-slate-500">Add Item</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                        <div class="md:col-span-5">
+                            <input type="text" id="sb-item" class="w-full p-2 border border-slate-300 rounded" placeholder="Item Name">
+                        </div>
+                        <div class="md:col-span-2">
+                            <input type="number" id="sb-qty" class="w-full p-2 border border-slate-300 rounded" placeholder="Qty" min="1">
+                        </div>
+                        <div class="md:col-span-3">
+                            <input type="number" id="sb-price" class="w-full p-2 border border-slate-300 rounded" placeholder="Price" min="0">
+                        </div>
+                        <div class="md:col-span-2">
+                            <button onclick="addItemToBill()" class="w-full h-full bg-blue-600 text-white rounded hover:bg-blue-700 font-medium text-sm">Add</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <div class="overflow-x-auto mb-4">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-slate-500 text-sm">
+                                <th class="py-2">Item</th>
+                                <th class="py-2 text-center">Qty</th>
+                                <th class="py-2 text-right">Price</th>
+                                <th class="py-2 text-right">Total</th>
+                                <th class="py-2"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="sb-list" class="text-sm">
+                            <!-- Items go here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="flex justify-end border-t border-slate-200 pt-4">
+                    <div class="text-right">
+                        <span class="text-slate-500 mr-4">Subtotal</span>
+                        <span class="text-2xl font-bold text-slate-800" id="sb-grand-total">₹0.00</span>
+                    </div>
+                </div>
+                <div class="mt-4 flex justify-end">
+                    <button onclick="resetBill()" class="text-slate-400 hover:text-red-500 text-sm underline">Reset Bill</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Invoice & GST -->
+        <section id="invoice-gst" class="section-view hidden fade-in max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-file-invoice-dollar text-blue-500"></i> Invoice with GST & Discount</h2>
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Subtotal Amount</label>
+                        <input type="number" id="inv-subtotal" class="w-full p-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="0.00">
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">GST (%)</label>
+                            <input type="number" id="inv-gst" class="w-full p-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. 18">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Discount (%)</label>
+                            <input type="number" id="inv-disc" class="w-full p-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-blue-500" placeholder="e.g. 10">
+                        </div>
+                    </div>
+                    <button onclick="calcInvoice()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700 transition">Calculate Invoice</button>
+                </div>
+
+                <div id="inv-result" class="hidden mt-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <h3 class="font-bold text-lg border-b border-slate-200 pb-2 mb-3">Invoice Summary</h3>
+                    <div class="flex justify-between mb-2 text-sm"><span>Subtotal:</span> <span id="res-inv-sub" class="font-medium"></span></div>
+                    <div class="flex justify-between mb-2 text-sm text-red-600"><span>+ GST:</span> <span id="res-inv-gst"></span></div>
+                    <div class="flex justify-between mb-2 text-sm text-green-600"><span>- Discount:</span> <span id="res-inv-disc"></span></div>
+                    <div class="flex justify-between mt-3 pt-2 border-t border-slate-300 text-xl font-bold"><span>Grand Total:</span> <span id="res-inv-total"></span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tip Calculator -->
+        <section id="tip-calc" class="section-view hidden fade-in max-w-lg mx-auto">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-coins text-yellow-500"></i> Tip Calculator</h2>
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="space-y-4">
+                    <input type="number" id="tip-bill" placeholder="Bill Amount" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-yellow-400 outline-none">
+                    <input type="number" id="tip-percent" placeholder="Tip Percentage (%)" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-yellow-400 outline-none">
+                    <button onclick="calcTip()" class="w-full bg-slate-800 text-white py-3 rounded-lg font-bold hover:bg-slate-900">Calculate</button>
+                </div>
+                <div id="tip-result" class="hidden mt-6 text-center">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-bold">Tip Amount</p>
+                            <p class="text-xl font-bold text-yellow-600" id="res-tip-amt"></p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="text-xs text-slate-500 uppercase font-bold">Total Pay</p>
+                            <p class="text-xl font-bold text-blue-600" id="res-tip-total"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Currency Breakdown -->
+        <section id="currency-breakdown" class="section-view hidden fade-in max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-money-bill-wave text-green-600"></i> Currency Breakdown</h2>
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <div class="flex gap-4 mb-6">
+                    <input type="number" id="curr-amt" class="flex-1 p-3 border border-slate-300 rounded-lg outline-none focus:ring-2 focus:ring-green-500" placeholder="Enter Amount">
+                    <button onclick="calcCurrency()" class="bg-green-600 text-white px-6 rounded-lg font-bold hover:bg-green-700">Breakdown</button>
+                </div>
+                <div id="curr-result" class="hidden">
+                    <h4 class="font-bold mb-3 text-slate-700">Note Distribution:</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="curr-grid">
+                        <!-- Notes injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function showSection(id) {
+            // Hide all sections
+            document.querySelectorAll('.section-view').forEach(el => el.classList.add('hidden'));
+            // Show selected
+            document.getElementById(id).classList.remove('hidden');
+            
+            // Update Active Nav State
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('text-blue-400'));
+            const activeBtn = document.getElementById('nav-' + id);
+            if(activeBtn) activeBtn.classList.add('text-blue-400');
+
+            // Close mobile menu if open (simple toggle logic)
+            const aside = document.getElementById('sidebar');
+            if(window.innerWidth < 768 && !aside.classList.contains('hidden')) {
+                aside.classList.add('hidden');
+                aside.classList.remove('absolute', 'h-full', 'z-40');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleIcon = document.getElementById('sidebar-toggle-icon');
+            
+            // Check if collapsed based on width class
+            if (sidebar.classList.contains('w-64')) {
+                // Collapse
+                sidebar.classList.remove('w-64');
+                sidebar.classList.add('w-20');
+                sidebar.classList.add('collapsed');
+                toggleIcon.classList.remove('fa-chevron-left');
+                toggleIcon.classList.add('fa-chevron-right');
+            } else {
+                // Expand
+                sidebar.classList.remove('w-20');
+                sidebar.classList.add('w-64');
+                sidebar.classList.remove('collapsed');
+                toggleIcon.classList.remove('fa-chevron-right');
+                toggleIcon.classList.add('fa-chevron-left');
+            }
+        }
+
+        // Set Date on Load
+        document.getElementById('sb-date').textContent = new Date().toLocaleString();
+
+        // --- 1. Shopping Bill Logic ---
+        let billItems = [];
+
+        function addItemToBill() {
+            const name = document.getElementById('sb-item').value;
+            const qty = parseFloat(document.getElementById('sb-qty').value);
+            const price = parseFloat(document.getElementById('sb-price').value);
+
+            if (name && qty > 0 && price >= 0) {
+                billItems.push({ name, qty, price, total: qty * price });
+                renderBill();
+                // Clear inputs
+                document.getElementById('sb-item').value = '';
+                document.getElementById('sb-qty').value = '';
+                document.getElementById('sb-price').value = '';
+            }
+        }
+
+        function renderBill() {
+            const tbody = document.getElementById('sb-list');
+            tbody.innerHTML = '';
+            let grandTotal = 0;
+
+            billItems.forEach((item, index) => {
+                grandTotal += item.total;
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-slate-100 hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="py-2 font-medium text-slate-700">${item.name}</td>
+                    <td class="py-2 text-center">${item.qty}</td>
+                    <td class="py-2 text-right">₹${item.price.toFixed(2)}</td>
+                    <td class="py-2 text-right font-bold">₹${item.total.toFixed(2)}</td>
+                    <td class="py-2 text-right">
+                        <button onclick="removeItem(${index})" class="text-red-400 hover:text-red-600"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('sb-grand-total').textContent = '₹' + grandTotal.toFixed(2);
+        }
+
+        function removeItem(index) {
+            billItems.splice(index, 1);
+            renderBill();
+        }
+
+        function resetBill() {
+            billItems = [];
+            renderBill();
+            document.getElementById('sb-name').value = '';
+        }
+
+        // --- 2. Invoice Logic ---
+        function calcInvoice() {
+            const sub = parseFloat(document.getElementById('inv-subtotal').value) || 0;
+            const gstP = parseFloat(document.getElementById('inv-gst').value) || 0;
+            const discP = parseFloat(document.getElementById('inv-disc').value) || 0;
+
+            const gstAmt = sub * (gstP / 100);
+            const discAmt = sub * (discP / 100);
+            const total = sub + gstAmt - discAmt;
+
+            document.getElementById('res-inv-sub').textContent = '₹' + sub.toFixed(2);
+            document.getElementById('res-inv-gst').textContent = '₹' + gstAmt.toFixed(2);
+            document.getElementById('res-inv-disc').textContent = '₹' + discAmt.toFixed(2);
+            document.getElementById('res-inv-total').textContent = '₹' + total.toFixed(2);
+            document.getElementById('inv-result').classList.remove('hidden');
+        }
+
+        // --- 3. Tip Logic ---
+        function calcTip() {
+            const bill = parseFloat(document.getElementById('tip-bill').value) || 0;
+            const tipP = parseFloat(document.getElementById('tip-percent').value) || 0;
+            const tipAmt = bill * (tipP / 100);
+            
+            document.getElementById('res-tip-amt').textContent = '₹' + tipAmt.toFixed(2);
+            document.getElementById('res-tip-total').textContent = '₹' + (bill + tipAmt).toFixed(2);
+            document.getElementById('tip-result').classList.remove('hidden');
+        }
+
+        // --- 4. Currency Logic ---
+        function calcCurrency() {
+            let amount = parseInt(document.getElementById('curr-amt').value) || 0;
+            const notes = [2000, 500, 200, 100, 50, 20, 10, 5, 2, 1];
+            const container = document.getElementById('curr-grid');
+            container.innerHTML = '';
+
+            notes.forEach(note => {
+                const count = Math.floor(amount / note);
+                if (count > 0) {
+                    const div = document.createElement('div');
+                    div.className = "bg-green-50 border border-green-200 p-2 rounded flex justify-between items-center";
+                    div.innerHTML = `<span class="font-bold text-green-700">₹${note}</span> <span class="text-sm bg-white px-2 py-1 rounded border">x ${count}</span>`;
+                    container.appendChild(div);
+                    amount %= note;
+                }
+            });
+            document.getElementById('curr-result').classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
