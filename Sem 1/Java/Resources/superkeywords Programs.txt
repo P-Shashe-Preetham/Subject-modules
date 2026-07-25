@@ -1,0 +1,92 @@
+1)
+
+class Parent
+{
+    int x=100;
+    void display()
+    {
+        System.out.println(" i am a parent class");
+    }
+}
+class child extends Parent
+{
+    int y=200;
+    void print()
+    {
+        System.out.println(" i am a child class");
+        System.out.println(y);
+        System.out.println(x);
+        display();
+    }
+}
+class Test
+{
+    public static void main(String args[])
+    {
+        child obj=new child();
+        obj.print();
+    }
+}
+----------------------------------------------
+2)
+class Parent
+{
+    int x=100;
+    void display()
+    {
+        System.out.println(" i am a parent class");
+    }
+}
+class child extends Parent
+{
+    int x=200;
+    void print()
+    {
+        System.out.println(" i am a child class");
+        System.out.println(x);
+        System.out.println(super.x);
+        display();
+    }
+}
+class Test
+{
+    public static void main(String args[])
+    {
+        child obj=new child();
+        obj.print();
+    }
+}
+---------------------------------------
+3)
+class Parent
+{
+   
+    int x=100;
+    void show()
+    {
+        System.out.println(" i am a parent class");
+    }
+}
+class child extends Parent
+{
+   
+    int x=200;
+    void show()
+    {
+        System.out.println(" i am a child class");
+        System.out.println(x);
+        System.out.println(super.x);
+        super.show();
+    
+    }
+}
+class Test
+{
+    public static void main(String args[])
+    {
+        child obj=new child();
+        obj.show();
+    }
+}
+------------------------------------
+4) 

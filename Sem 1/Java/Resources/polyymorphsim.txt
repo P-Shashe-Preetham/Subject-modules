@@ -1,0 +1,84 @@
+TOPIC : Polymorphism :
+----------------------
+
+-->Polymorphism in Java is a concept by which 
+we can perform a single action in different ways.
+
+-->Polymorphism is derived from 2 Greek words: poly and morphs. 
+The word "poly" means many and "morphs" means forms. 
+So polymorphism means many forms.
+ 
+---> There are two types of polymorphism in Java: 
+	 1.compile-time polymorphism 
+	 2. runtime polymorphism. 
+
+--->we can perform polymorphism in java by 
+method overloading and method overriding.
+
+1.compile-time polymorphism :( method over loading):
+__________________________________________________
+
+  Method Over loading defines same methods
+  different signatures in the class is known 
+  as Compile -time polmorphism.
+
+Program :
+ Write a Java Program to implement compile time
+ polmorphism.
+--------------------------------------
+
+ 2. Runtime polymorphism:
+   (or) Dynamic Method Dispatch (Important question)
+
+
+ Runtime polymorphism or Dynamic Method Dispatch is a process 
+ in which a call to an overridden method is resolved at 
+ runtime rather. than compile-time.
+
+Program:
+ Write a Java Program to implement run time
+ polmorphism.
+
+class Shape
+{
+    void draw()
+    {
+        System.out.println(" i am Drawing");
+    }
+}
+class Rectangle extends Shape
+{
+    void draw()
+    {
+        System.out.println(" i am Drawing Rectangle");
+    }
+}
+class Circle extends Shape
+{
+    void draw()
+    {
+        System.out.println(" i am Drawing Circle");
+    }
+}
+class  Triangle extends Shape
+{
+    void draw()
+    {
+        System.out.println(" i am Drawing Triangle");
+    }
+}
+class TestRunTimePoly
+{
+    public static void main(String args[])
+    {
+        Shape s;
+        s=new Rectangle();
+        s.draw();
+        s=new Circle();
+        s.draw();
+        s=new Triangle();
+        s.draw();
+    }
+}
+
+

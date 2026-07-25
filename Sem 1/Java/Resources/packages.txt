@@ -1,0 +1,130 @@
+Topic : Java Packages:
+ 
+Package is a collection of interfaces and classes.
+
+In java there are many predifed packages that 
+we use while progrmming.
+
+Example: java.lang,java.io,java.util etc
+
+
+Types of Packages:
+---------------
+There 2 types.
+
+1) Built-in-packages
+
+2) User-defined packages
+
+1) Built-in-packages:
+---------------------------
+Built-in packages are existing java packages that come along with the JDK.
+
+(java development it) .
+
+The are 
+1) java.lang  --> default package
+
+2) java.util --> used stacks ,linked list, arrays etc)
+
+3) java.io --->  java input and output 
+
+4) java.awt --> used in GUI applications
+
+5) javax.swing ---> to desin frames
+
+6) java.net--> client -server porgramming
+
+7) java.applet --> create and use applet
+
+8) java.text--> format dates and times
+
+9) java.sql --> oracle or sybase.
+
+
+ Program :
+
+Write a java program to demnsotrate built-in package.
+
+import java.util.ArrayList;
+
+class ArrayListUtilization 
+{
+    public static void main(String[] args) 
+   {
+
+        ArrayList<Integer> myList = new ArrayList<>(3);
+        myList.add(3);
+        myList.add(2);
+        myList.add(1);
+        System.out.println(myList);
+    }
+}
+----------------------------------------------------
+
+2) User-defined packages
+-------------------------
+User-defined packages can also be imported into other classes and 
+used exactl in the same way as the built-in pacages to create a pacage
+the keyyword "package"
+
+
+Syntax:
+         package packagename;
+  
+for example : package csd;
+              package csd.Addition   (Addition is class name and subpackage)
+
+Program :
+     Write a JP to demonstrate packages.
+
+   Program 1:
+       
+    package csd;
+    class Addition
+    {
+      void Addition(int a,int b)
+      {
+         int c=a+b;
+         System.out.println(c);
+      }
+    }
+
+
+ The above Program to create package with name
+ csd and create class Addition.
+
+To comile the Program by using following command
+
+  javac -d.Addition.java   // Addition class is program 1 name
+
+
+  Program 2:
+
+     import csd.Addition
+     class TestPack
+     {
+        public static void main(String args[])
+        {
+             Addition obj=new Addition();
+             obj.sum(10,20);
+        }
+    }
+
+
+-----------------------------------------
+
+Advantage of Java Package
+1) Java package is used to categorize the classes and interfaces 
+    so that they can be easily maintained.
+
+2) Java package provides access protection.
+
+3) Java package removes naming collision.
+
+
+
+
+
+
+

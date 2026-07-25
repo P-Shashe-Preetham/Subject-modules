@@ -1,0 +1,193 @@
+TOPIC :   JAVA STRINGS:
+-----------------------
+DEFINITION : 2M ( 
+----------
+->A Java string is a sequence of characters that exists as an object  of the class java.lang.
+ 
+->Java strings are created and manipulated 
+through the string class. 
+ -->Once created, a string is immutable 
+--> its value cannot be changed.
+_______________________________________________
+Two ways to create strings in java.
+--------------------------------------
+1.By using string literal:
+---------------------------------
+String Fname="KL"; // String literal 
+String Lname="UNIVERSITY";
+__________________________________________
+2.By using creating object with new keyword :
+------------------------------------------
+String str=new String(“KLU”); // String by object
+--------------------------------------------
+ Examples of String class java program .
+---------------------------------------------
+
+Note: String Constant Pool :(or) String pool (2m)
+------------------------------------------------
+Definition:  String pool is a storage space in the
+----------   Java heap memory where string literals are stored. It is also known as String Constant.
+---------------------------------------------------
+Program :1:
+class StringDemo
+{
+   public static void main(String args[])
+   {
+       String s1="klu";   // string pooling memory  
+       String s2="klu";
+       //String s3="University";
+       String s3=new String("klu");// heap memory 
+       System.out.println(s1==s2); // true 
+       //System.out.println(s1==s3); // false  
+        System.out.println(s1.equals(s3));// true
+   }
+}
+
+
+
+Code:
+------
+class StringPool {
+    public static void main(String[] args) {
+     String s1="hellow";
+     String s2="hellow";
+     String s3=new String("hellow");
+     System.out.println("s1==s2"  +(s1==s2));
+     System.out.println("s1==s3"  +s2.equals(s3));
+    }
+}
+__________________________________________________
+String Methods:  They are 
+---------------
+1)startsWith() : Checks whether a string starts with the specified prefix.
+
+  logic:  String s="klu university ";
+          System.out.println(s.startsWith("k"); // true
+          System.out.println(s.startsWith("b");//false
+___________________________________________________
+2)endsWith() : Checks whether a string ends with the specified suffix.
+             String s="Section4";
+             System.out.println(s.endsWith("4"));
+______________________________________________________________
+3)contains() : Checks whether a string contains a given sequence of characters (substring).
+
+              
+______________________________________________________________
+4)equalsIgnoreCase() : The equalsIgnoreCase() method is used to compare two strings for equality, ignoring uppercase and lowercase differences.
+
+        String s1="Hellow World";
+        String s2="HELLOW WORLD";
+        System.out.println(s1.equalsIgnoreCase(s2));//true
+   ___________________________________________________________
+5)equals : The equals() method is used to compare two strings to check whether their contents are exactly the same — including case (uppercase/lowercase).
+
+logic :  String S1="Hello";
+         String S2="hello";
+         System.out.println(S1.equals(S2));
+______________________________________________________________________________________________
+6)length(): no of characters in string.
+    String s1="Hellow";
+    String s2="    Hellow    ";
+
+    System.out.println(s1.length());
+    System.out.println(s2.length());
+______________________________________________________________
+7) trim() : To remove the spaces starting and ending spaces to be remove.
+         String s = "   Hello   World   ";
+         System.out.println(s.trim());
+____________________________________________________________
+8)toLowerCase() : To convert the upper case to
+                   lower case.
+            String s1="HELLOW"; // HeLLoW
+            System.out.println(s1.toLowerCase());// hellow
+_____________________________________________________________
+9)toUpperCase(): To convert the lower cases to Upper cases letters.
+            logic : 
+______________________________________________________________
+10)indexof() : To find the position of the character position.
+           
+           String S1="Hellow World";
+           System.out.println(s1.indexOf("l");
+             
+           String S2="Hellow World";
+           System.out.println(S2.lastIndexOf("l"));
+
+______________________________________________________________
+11)substring(): To print the position of the string(starting or middle or laststring)
+
+              String s1="Hellow World";// H-0 e-1 l-1 l-2 o-3
+              System.out.println(s1.substring(2));
+______________________________________________________________
+12)split(): To divide the string text(words)
+
+     String s1="How are you";
+     System.out.println(Arrays.toString(s1.split(" "));
+
+--------------------------------------------------------------
+13)charAt(): The charAt() method in Java returns the character at a specific index in a string (remember, index starts from 0).
+ 
+    String s="Hellow";
+   System.out.println("The chartAt() of index" +s.charAt(1));
+ -------------------------------------------------------------     
+14) replace(): The replace() method in Java is used to replace all occurrences of a specified    character or substring in a string with another character or substring.
+
+     String s1="How are you";
+     System.out.println(s1.replace('o','e'));
+--------------------------------------------------------------
+15)concat() : 
+The concat() method in Java is used to join (combine) one string with another string.
+It works the same as using the + operator for strings.
+     
+       String s="klu";
+       System.out.println(s.concat("university"));
+       String s2=s+"Hyd";
+       System.out.println(s2);
+   // hyd klu
+______________________________________________________
+
+Topic : String Tokenizers :
+------------------------------
+The java.util.StringTokenizer class allows you to break a string into tokens. 
+
+It is simple way to break string.
+
+It doesn't provide the facility to differentiate numbers, quoted strings, identifiers etc. like Stream Tokenizer class. 
+
+
+ 
+
+Program :
+
+import java.util.StringTokenizer;
+
+public class Simple {
+    public static void main(String args[]) {
+        StringTokenizer st = new StringTokenizer("my name is Ram", " ");
+
+        while (st.hasMoreTokens()) {
+            System.out.println(st.nextToken());
+        }
+    }
+}
+
+OUTPUT :
+-------
+my
+name
+is
+Ram
+_________________________________________________________________
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,136 @@
+TOPIC -3 -- METHOD OVERLOADING
+-----------------------------
+Its defines same method name 
+different arguments of the method is 
+known as Method overloading.
+-----------------------------
+Syntax:
+-----
+<return_type>MethodName_1(datatype1,...)
+{
+    // statements
+}
+<return_type> MethodName_1(datatype2,...)
+{
+    // statements
+}
+__________________________________________
+
+Advantage of method overloading:
+--------------------------------
+Method overloading increases the readability of the program.
+________________________________
+Different ways to overload the method:
+-------------------------------------
+There are two ways to overload the method in java
+1.By changing number of arguments :
+-------------------------------
+ Method Overloading  changing no. of arguments.
+In this example, we have created two methods, first add() method performs addition of two numbers and second add method performs addition of three numbers.
+In this example, we are creating static methods so that we don't need to create instance for calling methods.
+_______________________________________________
+1) write a java program to demonstrate the method overloading by changing the no.of arguments. 
+---------------------------------------
+class MethodOverLoading
+{
+   void add(int a,int b)
+   {
+      int c=a+b;
+      System.out.println(" The sum of two numbers
+           is" +c);
+   }
+  
+    void add(int a,int b,int c)
+    {
+        int d=a+b+c;
+      System.out.println(" The sum of three numbers
+           is" +d);
+   }
+    public static void main(String args[])
+    {
+       MethodOverLoading obj=new  MethodOverLoading();
+        obj.add(10,20);
+        obj.add(10,20,30);
+     }
+}
+
+
+2)By changing the data type:
+-------------------------------------
+In this example, we have created two methods that differs in data types. 
+The first add method receives two integer arguments and second add method receives two double arguments.
+-------------------------------
+
+2) write a java program to demonstrate the method overloading by changing the datatype.
+_______________________________________________
+
+class TestOverLoad
+{
+     void add(int a,int b)
+     {
+        int c=a+b;
+        System.out.println(" The sum is " +c);
+     }
+      void add(double a,double b)
+      {
+        double c=a+b;
+       System.out.println(" The sum is " +c);
+      }
+   public static void main(String args[])
+   {
+        TestOverLoad obj=new TestOverLoad();
+       obj.add(10,20);
+      obj.add(10.5,6.3);
+   }
+}
+
+Note : Method overriding :
+----------------------------
+Same method name and same parameters (same datatype) is known as
+Method overriding.
+
+1) Write a java program to demonstrate the method overriding .
+
+ (  two methods names are add(int a,int b)  add(int a,int b))
+____________________________________________________________
+
+class Methodoveriding 
+{
+   void add(int a,int b)
+   {
+      int c=a+b;
+      System.out.println(" The sum is" +c);
+   }
+  
+  void add(int a,int b)
+   {
+      int c=a+b;
+      System.out.println(" The sum is" +c);
+   }
+    public static void main(String args[])
+    {
+     Methodoveriding  obj=new  Methodoveriding();
+        obj.add(10,20);
+        obj.add(10,20);
+     }
+}
+
+
+
+
+Topic : Recursion 
+--------------------
+Recursion in java is a process in which a method calls itself continuously. A method in java that calls itself is called recursive method.
+
+----
+Syntax:
+------
+returntype methodname()
+{  
+     //code to be executed  
+     methodname();//calling same method  
+}  
+____________________________________
+
+
+

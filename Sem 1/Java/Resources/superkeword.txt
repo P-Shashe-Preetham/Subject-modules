@@ -1,0 +1,118 @@
+Topic :  super keyword:
+ The super keyword in Java is used in 
+subclasses to access superclass members
+
+--> The Dervied(child class) to Base(Parnet class)
+  varaibles with same name and Methods with same
+  name to use super keyword.
+
+  Examples: super.varaible(Base class)
+           super.method(Base class)
+
+----------------------------------------
+The super key word in java
+1) To Access super class varaibles
+2) To Access Super class methods
+3) To Access Super class constructor
+---------------------------------------------
+Program-1: W.A JP to demonstrate super class varibles
+
+ class Parent
+{
+    int x=100;
+    void display()
+    {
+         System.out.println(" i am parent class");
+    }
+}
+class child extends Parent
+{
+    int x=500;
+    void show()
+    {
+         System.out.println("i am child class");
+          System.out.println(x);  // child class variables
+           System.out.println(super.x);
+           display();
+    }
+}
+class Test
+{
+    public static void main(String[] args) {
+        child obj=new child();
+        obj.show();
+    }
+}
+
+----------------------------------------------------------
+Program-2: W.A JP to demonstrate super class methods
+
+class Parent
+{
+    int x=100;
+    void display()
+    {
+         System.out.println(" i am parent class");
+    }
+}
+class child extends Parent
+{
+    int x=500;
+    void display()
+    {
+         System.out.println("i am child class");
+          System.out.println(x);  // child class variables
+           System.out.println(super.x);
+           super.display();
+    }
+}
+class TestMethods
+{
+    public static void main(String[] args) {
+        child obj=new child();
+        obj.display();
+    }
+}
+
+
+---------------
+
+Program-3: W.A JP to demonstrate super class constructor
+
+ 
+class Parent
+{
+    
+    void Parent()
+    {
+         System.out.println(" i am parent class");
+    }
+}
+class child extends Parent
+{
+    
+    void child()
+    {
+         System.out.println("i am child class");
+           super.Parent();
+    }
+}
+class TestMethods
+{
+    public static void main(String[] args) {
+        child obj=new child();
+        obj.child();
+    }
+}
+---------------------------
+Topic : Method overriding (write record week-3 (3.c))
+-----------------------------------------------------
+
+
+
+
+
+
+
+
+

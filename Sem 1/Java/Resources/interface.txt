@@ -1,0 +1,133 @@
+ Topic : JAVA INTERFACE
+-------------------------------
+Java interface is a blue print of 
+class.
+
+It is used to achieve abstraction and 
+multiple inheritance in java.
+
+We canot create object of interfaces.
+To use an interface other class we must
+use "implements" keyword.
+
+Syntax:
+---------
+
+interface <interface name>
+{
+   // statements
+   // methods (abstract methods)
+}
+
+A) Impelementing interface in Java with examples:
+------------------------------------------------
+
+When a class implements an interface it must
+provide an implemenataion of all methods 
+declared in the interface and all its super
+ineterface.
+
+
+Syntax :
+
+  <accessModifier> class <class name> implements interfaceName
+  {
+      // methods
+      //statement
+  }
+
+
+------------------------
+1) To implement interface using implement Keyword:
+
+// create an interface
+interface College {
+  void getName(String name);  // only declaration (abstract methods)
+}
+
+// class implements interface
+class Branch implements College {
+
+  // implementation of abstract method
+  public void getName(String name) {
+    System.out.println("College name is: " + name);
+  }
+}
+
+class TestInterface {
+  public static void main(String[] args) {
+    Branch obj = new Branch();
+    obj.getName("MLRITM");
+  }
+}
+-----------------------------------------
+B) To Extended Interfaces (or) Multiple interfaces
+---------------------------------------------------
+
+Its defines more than one interfaces in the programs.
+
+Syntax:
+--------
+
+interface <interfacename1>
+{
+  //abstract method
+}
+interface <interfacename2>
+{
+   // abstract method
+}
+
+Program :
+
+Write a java program to implement extended interface .
+----------------------------------------------------
+
+interface College 
+{
+  public void Cname(); // interface method1
+}
+
+interface Branch
+{
+  public void Bname(); // interface method2
+}
+
+// student "implements" Collge and Branch
+class Student implements College,Branch
+{
+  public void Cname() {
+    System.out.println("I am a mlritm student");
+  }
+  public void Bname() {
+    System.out.println("i am belongs to CSD");
+  }
+}
+
+class TestExtended 
+{
+  public static void main(String[] args) 
+  {
+    Student myObj = new Student();
+    myObj.Cname();
+    myObj.Bname();
+  }
+}
+
+----------------------------------------
+
+
+Uses of Interface:
+--------------------
+
+1)It is used to achieve total abstraction.
+
+2)Since java does not support multiple inheritances in the case of class, 
+by using an interface it can achieve multiple inheritances.
+
+3)Any class can extend only 1 class but can any class implement an 
+infinite number of interface.
+
+4) It is also used to achieve loose coupling.
+
+5)Interfaces are used to implement abstraction. 

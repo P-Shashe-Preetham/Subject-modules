@@ -1,0 +1,41 @@
+topic :   Scope and Life time of Variables:
+----------------------------------------
+Scope varaibles:
+--------------
+The java scope are three types .
+1.local variable ---- inside the method 
+2.instance variable ---- to decalre the in side the class
+3.static variable----- to declare the varible as static in class
+--------------------------------
+Write a java Program to demonstarte Scope varaibles:
+
+-----------------------------------------------------
+Life time Varaible:
+
+ It is define time duration between 
+   variable creation and destroy.
+(or)
+Life time of any variable is the
+time for which theparticular 
+varible outlives in memeory
+during running of the program.
+-----------------------
+W .AJP to demonstrate life time varaibles 
+Program :
+ class scope_and_lifetime 
+{
+    int num1, num2;   //Instance Variables
+    static int result;  //Class Variable
+    int add(int a, int b)
+    {                      //Local Variables
+        num1 = a;
+        num2 = b;
+        return a+b;
+    }
+    public static void main(String args[])
+   {
+        scope_and_lifetime ob = new scope_and_lifetime();
+        result = ob.add(10, 20);
+        System.out.println("Sum = " + result);
+    }
+}

@@ -1,0 +1,165 @@
+================================================================================
+  CO3: PROBABILITY AND DISTRIBUTIONS
+  MDSA Project — Insurance Claim Analysis
+================================================================================
+
+PPT SLIDE PROMPT (Section Header):
+───────────────────────────────────
+Create a section divider slide with large text "CO3" in accent blue and 
+subtitle "Probability and Distributions" in white, on a dark navy background.
+
+
+PPT SLIDE PROMPT (Slide 1 — Probability):
+─────────────────────────────────────────
+Create a slide titled "CO3: Probability Analysis" with content on left 
+and distribution plot on right. Content:
+
+Event Definitions:
+• High Charge = charges > Q3 ($16,658)
+
+Basic Probabilities:
+• P(High Charge) = 0.2498
+• P(Smoker) = 0.2049
+
+Conditional Probabilities:
+• P(High Charge | Smoker) = 0.9270
+• P(Smoker | High Charge) = 0.7605
+
+Bayes' Theorem:
+• P(Smoker|High) = P(High|Smoker) × P(Smoker) / P(High)
+• = (0.927 × 0.205) / 0.250 = 0.7605 (verified)
+
+Insert screenshot of outputs/co3_distributions.png on the right side.
+
+
+PPT SLIDE PROMPT (Slide 2 — Distributions):
+────────────────────────────────────────────
+Create a slide titled "CO3: Bernoulli, Binomial & Normal Distribution":
+
+Bernoulli Distribution (Smoker):
+• P(X=1) = 0.2049, P(X=0) = 0.7951
+• Mean = 0.2049, Variance = 0.1629
+
+Binomial Distribution (n=10, p=0.205):
+• Expected smokers in 10 people: 2.05
+• Most likely outcome: 2 smokers (P=0.302)
+
+Normal Distribution of Charges:
+• mu = $13,279, sigma = $12,110
+• P(Charges < $10,000) = 0.393
+• P(Charges < $20,000) = 0.711
+• P(Charges > $30,000) = 0.084
+
+
+CODE TO SCREENSHOT (Probability):
+─────────────────────────────────
+```python
+import pandas as pd
+
+df = pd.read_csv('insurance.csv')
+n_total = len(df)
+threshold = df['charges'].quantile(0.75)
+
+high_charge = df[df['charges'] > threshold]
+smokers = df[df['smoker'] == 'yes']
+
+p_high = len(high_charge) / n_total
+p_smoker = len(smokers) / n_total
+
+high_and_smoker = df[(df['charges'] > threshold) & (df['smoker'] == 'yes')]
+p_high_given_smoker = len(high_and_smoker) / len(smokers)
+p_smoker_given_high = len(high_and_smoker) / len(high_charge)
+
+print("--- Basic Probabilities ---")
+print(f"P(High Charge)          = {p_high:.4f}")
+print(f"P(Smoker)               = {p_smoker:.4f}")
+
+print("\n--- Conditional Probabilities ---")
+print(f"P(High | Smoker)        = {p_high_given_smoker:.4f}")
+print(f"P(Smoker | High)        = {p_smoker_given_high:.4f}")
+
+# Bayes' Theorem
+p_bayes = (p_high_given_smoker * p_smoker) / p_high
+print(f"\n--- Bayes' Theorem ---")
+print(f"P(Smoker|High) = ({p_high_given_smoker:.4f} x {p_smoker:.4f}) / {p_high:.4f}")
+print(f"               = {p_bayes:.4f}")
+```
+
+
+CODE TO SCREENSHOT (Distributions):
+────────────────────────────────────
+```python
+from scipy.stats import binom, norm
+
+# Bernoulli Distribution
+p_s = 0.2049
+print("--- Bernoulli Distribution ---")
+print(f"P(X=1) = {p_s:.4f}")
+print(f"P(X=0) = {1-p_s:.4f}")
+print(f"Mean = {p_s:.4f}")
+print(f"Variance = {p_s*(1-p_s):.4f}")
+
+# Binomial Distribution
+n = 10
+print(f"\n--- Binomial Distribution (n={n}, p={p_s:.4f}) ---")
+print(f"Expected smokers in {n} people: {n*p_s:.2f}")
+for k in range(n+1):
+    prob = binom.pmf(k, n, p_s)
+    if prob > 0.01:
+        print(f"P(X={k}) = {prob:.4f}")
+
+# Normal Distribution
+mu, sigma = 13279.12, 12110.36
+print(f"\n--- Normal Distribution ---")
+print(f"mu = ${mu:,.2f}, sigma = ${sigma:,.2f}")
+print(f"P(Charges < $10,000) = {norm.cdf(10000, mu, sigma):.4f}")
+print(f"P(Charges < $20,000) = {norm.cdf(20000, mu, sigma):.4f}")
+print(f"P(Charges > $30,000) = {1-norm.cdf(30000, mu, sigma):.4f}")
+print(f"P($5000 < Charges < $15000) = {norm.cdf(15000,mu,sigma)-norm.cdf(5000,mu,sigma):.4f}")
+```
+
+
+EXPECTED OUTPUT (Probability):
+──────────────────────────────
+--- Basic Probabilities ---
+P(High Charge)          = 0.2498
+P(Smoker)               = 0.2049
+
+--- Conditional Probabilities ---
+P(High | Smoker)        = 0.9270
+P(Smoker | High)        = 0.7605
+
+--- Bayes' Theorem ---
+P(Smoker|High) = (0.9270 x 0.2049) / 0.2498
+               = 0.7605
+
+
+EXPECTED OUTPUT (Distributions):
+────────────────────────────────
+--- Bernoulli Distribution ---
+P(X=1) = 0.2049
+P(X=0) = 0.7951
+Mean = 0.2049
+Variance = 0.1629
+
+--- Binomial Distribution (n=10, p=0.2049) ---
+Expected smokers in 10 people: 2.05
+P(X=0) = 0.1009
+P(X=1) = 0.2602
+P(X=2) = 0.3018
+P(X=3) = 0.2074
+P(X=4) = 0.0936
+P(X=5) = 0.0289
+
+--- Normal Distribution ---
+mu = $13,279.12, sigma = $12,110.36
+P(Charges < $10,000) = 0.3933
+P(Charges < $20,000) = 0.7105
+P(Charges > $30,000) = 0.0837
+P($5000 < Charges < $15000) = 0.3094
+
+
+PLOT TO INSERT:
+───────────────
+  outputs/co3_distributions.png  →  Normal curve overlay + Binomial bar chart
+================================================================================

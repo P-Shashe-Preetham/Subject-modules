@@ -1,0 +1,64 @@
+TOPIC : ABSTRACTION:
+--------------------
+The Java Abstraction defines hiding the 
+internal implementation.
+The Abstraction are two classes
+1) Abstract class
+2) Abstract methods
+ The abstract is a keyword to use the
+ class and methods in the programs.
+-----------------------------------------
+Syntax:
+abstract class<classname>
+{
+  abstract methodname();
+}
+----------------------------------
+1) write JP to demonstrate abstraction
+
+
+    abstract class College    // parent abstract class
+    {
+        abstract void Cname();   // abstract method definition
+    }
+   
+   class Student extends College
+   {
+
+        void Cname()
+        {
+          System.out.println(" my collge name is mlritm");
+        }
+
+        void Branch()
+        {
+
+           System.out.println(" csd");
+
+        }
+    }
+    
+    class TestAbstract
+    {
+
+      public static void main(String args[])
+      {
+          Student obj=new Student();
+          obj.Cname(); 
+          obj.Branch();
+     }
+   }
+     
+
+
+
+
+
+
+
+
+
+
+
+
+

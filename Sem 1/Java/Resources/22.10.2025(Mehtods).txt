@@ -1,0 +1,321 @@
+CO2 :
+--------
+TOPIC 1: Method :
+-------------------
+Method defines block  of statements.
+Method denoted by symbol is ()
+---------------
+Methods are declare default method or 
+with parameters (arguments) methods.
+
+Syntax:
+ <retrun_type><methodname>(datatype arg1,datatype ar2,.....)
+ {
+         // statements
+  }
+-------------------------------------------------------------
+Examples: 
+1) 
+ void sum()   //default method
+ {
+   // statements
+ }
+
+------------------------------------------------
+2) void sum(int a)  //with parameters method
+   {
+        // statements
+   }
+3)  int mul(int a , int b) // with return  type
+   {
+       // statements
+       return a*b;
+   }
+____________________________________________________
+Note : 1) Object creation  of class:
+       --------------------------
+ <class_name> obj= new <class_name()>;
+
+--------------------------------------
+Program : to demonstrate the object creation.
+--------------------------------------------
+class ObjectDemo
+ {
+    int a=10;
+     public static void main(String args[])
+    {
+       ObjectDemo obj=new ObjectDemo();
+       System.out.println(obj.a);
+    }
+}
+
+2) How to call the methods in class:
+   -----------------------------------
+    To create  the classname object to call the
+    methods.
+
+  ex: 
+          class Sum()
+         {
+             void m1()
+            {
+                // statements
+            }
+        
+             public static void main(String args[])
+             {
+                  Sum obj=new Sum();// obj create the class 
+                      obj.m1();// method calling with the help of class name object.
+             }
+       } 
+
+__________________________________________________
+Types of Methods:
+-------------------
+
+1) no parameters no return type:
+---------------------------------
+ Syntax:
+          void <method_name>()
+          {
+              // statements
+           }
+---------------------------------------------
+  Ex:  void sum()  // sum is a method name 
+        {
+             int a=10,b=20,c;
+             c=a+b;
+             System.out.println("The sum is" +c);
+        }
+-------------------------------
+Program : Write a java program sum of two numbers using no arguments (no parameters) and no return type.
+
+Code :
+
+ class MethodDemo1
+ {
+     void sum()
+     {
+          int a=10,b=20,c;
+          c=a+b;
+          System.out.println("The sum is" +c);
+     }
+     public static void main(String args[])
+    {
+           MethodDemo1 obj=new MethodDemo1();
+           obj.sum();
+
+    }
+}
+_______________________________________________
+2) with parameters no return type:
+---------------------------------
+ Syntax:
+      void <method_name>(<datatype arg1,<datatype> arg2,...)
+          {
+              // statements
+           }
+---------------------------------------------------------------
+  Ex:  void sum(int a, int b)
+        {
+             int c;
+             c=a+b;
+            System.out.println("The sum is" +c);
+        }
+--------------------------------------------
+Program : Write a java program sum of two numbers with arguments = and no return type. 
+
+Code :
+
+ class MethodDemo2
+ {
+     void sum(int a,int b)
+     {
+           static int c;
+          c=a+b;
+          System.out.println("The sum is" +c);
+     }
+     public static void main(String args[])
+    {
+           MethodDemo2 obj=new MethodDemo2();
+           obj.sum(10,20);
+
+    }
+}
+-----------------------------------------------
+ 3)no parameters with return type:
+---------------------------------
+
+ Syntax:
+      <return_type> <method_name>()
+          {
+              // statements
+              return type;
+           }
+----------------------------------------
+  Ex:  int sum()
+        {
+             int a=10,b=20,c;
+             c=a+b;
+             return c;   
+        }
+--------------------------------------------
+Program : Write a java program sum of two numbers no arguments ( no parameters) and with return type
+
+Code :
+
+ class MethodDemo3
+ {
+     int sum()
+     {
+          int a=10,b=20,c;
+          c=a+b;
+          return c;
+     }
+     public static void main(String args[])
+    {
+           MethodDemo3 obj=new MethodDemo3();
+           int res=obj.sum();
+           System.out.println("The sum is " +res);
+
+    }
+}
+_________________________________________________
+4) with parameters and with return type:
+---------------------------------------
+
+
+    Syntax:
+      <returntype> <method_name>(<datatype1> var1,......)
+          {
+              // statements
+              retruntype;
+           }
+
+  Ex:  int sum(int a, int b)
+        {
+             int c;
+             c=a+b;
+            return c;   
+        }
+--------------------------------------------
+Program : Write a java program sum of two numbers with arguments ( with parameters) and with return type
+
+Code :
+
+ class MethodDemo4
+ {
+     int sum(int a,int b)
+     {
+          int c;
+          c=a+b;
+          return c;
+     }
+     public static void main(String args[])
+    {
+           MethodDemo4 obj=new MethodDemo4();
+         int   res=obj.sum(10,20);
+           System.out.println("The sum is " +res);
+
+    }
+}
+
+-----------------------------------------
+Note : How to use String datatype to methods
+---------------------------------------------:
+Example :  String Subject()
+          {
+             String dis="My subjects are\n\n"
+                + "1. java\n"
+                + "2. Dm\n"
+                + "3. Dti\n";
+                return dis;
+         }
+
+Program :
+----------
+Write a java program to demonstrate the String as method and as string datatype (Use any method types).
+------------------------------------------
+class StringDemo
+{
+       String Subject()
+          {
+             String dis="My subjects are\n\n"
+                + "1. java\n"
+                + "2. Dm\n"
+                + "3. Dti\n";
+                return dis;
+         }
+
+    public static void main(String args[])
+   {
+      StringDemo obj=new StringDemo();
+      obj.Subject();
+      System.out.println(obj.Subject());
+   }
+}
+
+output:
+
+------------------------------
+Topic 2: Java static methods and static variable:
+----------------------------------------------
+-->A static method can be accessed without creating an object of the class first.
+-->A static variable is declared using the static keyword before the data type.
+
+ Ex:  int a=10;
+      static int a=10; // static var
+----------------------------------------------------------------
+1) write a java to demonstrate the static variables.
+
+ class StaticVar
+ {
+    static int a=10; 
+    public static void main(String args[])
+    {
+       System.out.println(" The a value is " +a);
+    }
+}
+--------------------------------------------------
+
+Note:  try 
+             void sum()
+             {
+                static int a=10;
+                System.out.println("The a value is" +a);
+            }
+------------------------------------------------
+2) write a java to demonstrate the static Method.
+   (Ex : Sum of two numbers)
+
+  static void sum()
+   {
+
+    }
+-----------------------
+
+class StaticMethod
+{
+
+     static void sum()
+      {
+         int a=10,b=20,c;
+          c=a+b;
+         System.out.println("The sum is " +c);
+   }
+
+   public static void main(string args[])
+   {
+       // no creation of objects
+          sum();
+   }
+}
+
+--------------------------
+Note: Write a java program factorial of a given number using static method.( method type -- with return type ,with parameters)
+---------------------------------------------------
+
+
+
+
+

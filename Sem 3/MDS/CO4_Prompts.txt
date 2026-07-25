@@ -1,0 +1,125 @@
+================================================================================
+  CO4: STATISTICAL INFERENCE
+  MDSA Project — Insurance Claim Analysis
+================================================================================
+
+PPT SLIDE PROMPT (Section Header):
+───────────────────────────────────
+Create a section divider slide with large text "CO4" in accent blue and 
+subtitle "Statistical Inference" in white, on a dark navy background.
+
+
+PPT SLIDE PROMPT (Content Slide):
+─────────────────────────────────
+Create a slide titled "CO4: Confidence Intervals & Hypothesis Testing" 
+with content on left and plot on right. Content:
+
+Sampling Distribution (1000 samples, n=50):
+• Mean of sample means: $13,275
+• Std Error: $331.20
+
+95% Confidence Interval:
+• CI: [$12,630, $13,928]
+• We are 95% confident the true mean lies in this interval
+
+Two-Sample t-Test (Smokers vs Non-Smokers):
+• H0: No difference in mean charges
+• H1: Significant difference exists
+• Smoker mean: $32,050 vs Non-smoker: $8,441
+• t-statistic: 46.64
+• p-value: 1.41e-282
+• Decision: REJECT H0 (alpha = 0.05)
+
+Type I Error (alpha): Rejecting H0 when true (0.05)
+Type II Error (beta): Failing to reject false H0 (0.20)
+Power of Test: 1 - beta = 0.80
+
+Insert screenshot of outputs/co4_inference.png on the right side.
+
+
+CODE TO SCREENSHOT:
+───────────────────
+Run this code in Google Colab / Jupyter and screenshot the code + output:
+
+```python
+import pandas as pd
+import numpy as np
+from scipy.stats import ttest_ind, ttest_1samp
+
+df = pd.read_csv('insurance.csv')
+charges = df['charges']
+mu = charges.mean()
+sigma = charges.std()
+n = len(df)
+
+# Sampling Distribution
+np.random.seed(42)
+sample_means = [df['charges'].sample(50, replace=True).mean() for _ in range(1000)]
+sample_means = np.array(sample_means)
+
+print("--- Sampling Distribution ---")
+print(f"Mean of sample means: ${sample_means.mean():,.2f}")
+print(f"Std of sample means:  ${sample_means.std():,.2f}")
+print(f"Population mean:      ${mu:,.2f}")
+
+# 95% Confidence Interval
+se = sigma / np.sqrt(n)
+ci_lower = mu - 1.96 * se
+ci_upper = mu + 1.96 * se
+
+print(f"\n--- 95% Confidence Interval ---")
+print(f"Standard Error: ${se:,.2f}")
+print(f"CI: [${ci_lower:,.2f}, ${ci_upper:,.2f}]")
+
+# t-Test: Smokers vs Non-Smokers
+smoker = df[df['smoker']=='yes']['charges']
+nonsmoker = df[df['smoker']=='no']['charges']
+t_stat, p_val = ttest_ind(smoker, nonsmoker)
+
+print(f"\n--- Two-Sample t-Test ---")
+print(f"H0: mu_smoker = mu_non-smoker")
+print(f"H1: mu_smoker != mu_non-smoker")
+print(f"Smoker mean:     ${smoker.mean():,.2f}")
+print(f"Non-smoker mean: ${nonsmoker.mean():,.2f}")
+print(f"t-statistic:     {t_stat:.4f}")
+print(f"p-value:         {p_val:.2e}")
+print(f"Decision:        {'Reject H0' if p_val < 0.05 else 'Fail to reject H0'}")
+
+# Error Types
+print(f"\n--- Error Types ---")
+print(f"Type I Error (alpha):  0.05")
+print(f"Type II Error (beta):  0.20")
+print(f"Power of Test:         0.80")
+```
+
+
+EXPECTED OUTPUT:
+────────────────
+--- Sampling Distribution ---
+Mean of sample means: $13,275.03
+Std of sample means:  $1,657.57
+Population mean:      $13,279.12
+
+--- 95% Confidence Interval ---
+Standard Error: $331.20
+CI: [$12,629.97, $13,928.27]
+
+--- Two-Sample t-Test ---
+H0: mu_smoker = mu_non-smoker
+H1: mu_smoker != mu_non-smoker
+Smoker mean:     $32,050.23
+Non-smoker mean: $8,440.66
+t-statistic:     46.6448
+p-value:         1.41e-282
+Decision:        Reject H0
+
+--- Error Types ---
+Type I Error (alpha):  0.05
+Type II Error (beta):  0.20
+Power of Test:         0.80
+
+
+PLOT TO INSERT:
+───────────────
+  outputs/co4_inference.png  →  Sampling distribution + Smoker vs Non-smoker histogram
+================================================================================

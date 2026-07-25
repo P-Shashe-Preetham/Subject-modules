@@ -1,0 +1,708 @@
+================================================================================
+  MDSA PROJECT — PPT SLIDE PROMPTS & CODE SCREENSHOT GUIDE
+  Insurance Claim Analysis | CO1 – CO6
+================================================================================
+
+HOW TO USE THIS FILE:
+  1. For PPT slides — Use these prompts in ChatGPT / Gamma.app / Beautiful.ai
+     to generate professional slides, OR use them as content reference for
+     manually making slides in PowerPoint / Google Slides.
+  2. For Code Screenshots — Run each code block in Google Colab / Jupyter / 
+     VS Code, then take screenshots of the code + output using Snipping Tool
+     (Win+Shift+S) or any screenshot tool.
+
+================================================================================
+                         SLIDE 1: TITLE SLIDE
+================================================================================
+
+PROMPT:
+Create a professional dark-themed title slide for a college project 
+presentation with the following details:
+
+Title: "Insurance Claim Analysis"
+Subtitle: "MDSA Project"
+Subject: Mathematics for Data Science and Analytics
+Dataset: Kaggle Insurance Dataset
+Coverage: CO1 – CO6
+Use a dark navy blue background with a bright blue accent bar.
+
+================================================================================
+                         SLIDE 2: INTRODUCTION
+================================================================================
+
+PROMPT:
+Create a slide titled "Introduction" with this content:
+
+• Objective: Analyze insurance charges and identify risk factors affecting
+  insurance claims using statistical and machine learning techniques.
+• Dataset: Kaggle Insurance Dataset with 1338 records and 7 features
+  (age, sex, bmi, children, smoker, region, charges).
+• Problem Statement: Insurance companies need to understand which factors
+  drive higher medical costs to set fair premiums and manage risk.
+• Approach: Apply mathematical and statistical techniques across 6 Course
+  Outcomes (CO1–CO6) — from data preprocessing to model evaluation.
+• Tools Used: Python, Pandas, NumPy, SciPy, Scikit-learn, Matplotlib, Seaborn.
+
+================================================================================
+                         SLIDE 3: DATASET DESCRIPTION
+================================================================================
+
+PROMPT:
+Create a slide titled "Dataset Description" with a table:
+
+| Column   | Data Type | Description                          |
+|----------|-----------|--------------------------------------|
+| age      | int64     | Age of primary beneficiary (18–64)   |
+| sex      | object    | Gender (male / female)               |
+| bmi      | float64   | Body Mass Index (15.96 – 53.13)      |
+| children | int64     | Number of dependents (0–5)           |
+| smoker   | object    | Smoking status (yes / no)            |
+| region   | object    | Residential area (4 US regions)      |
+| charges  | float64   | Medical insurance cost in USD         |
+
+Additional info:
+• 1338 rows, 7 columns
+• No missing values
+• 1 duplicate record (removed)
+• Source: kaggle.com/datasets/mirichoi0218/insurance
+
+================================================================================
+                         SLIDE 4: CO MAPPING TABLE
+================================================================================
+
+PROMPT:
+Create a slide titled "CO Mapping Table" with this table:
+
+| CO  | Module                             | Technique Applied                    |
+|-----|------------------------------------|--------------------------------------|
+| CO1 | Data Understanding & Preprocessing | Pandas, Missing Values, Outliers     |
+| CO2 | Descriptive Statistics             | Mean, Median, IQR, Std Dev           |
+| CO3 | Probability & Distributions        | Bayes, Binomial, Normal Distribution |
+| CO4 | Statistical Inference              | CI, t-Test, Hypothesis Testing       |
+| CO5 | Correlation & Regression           | Pearson r, Linear Regression         |
+| CO6 | Evaluation & Visualization         | R², RMSE, Scatter, Histograms        |
+
+================================================================================
+                   SLIDE 5: CO1 — SECTION HEADER
+================================================================================
+
+PROMPT:
+Create a section divider slide with large text "CO1" in accent blue and 
+subtitle "Data Understanding and Preprocessing" in white, on a dark 
+navy background.
+
+================================================================================
+                   SLIDE 6: CO1 — CONTENT + SCREENSHOT
+================================================================================
+
+PROMPT:
+Create a slide titled "CO1: Data Understanding & Preprocessing" with content 
+on the left and a code output screenshot on the right. Content:
+
+• Dataset loaded with pd.read_csv('insurance.csv')
+• Shape: 1338 rows × 7 columns
+• Data Quality Assessment:
+  – Missing Values: 0 (all columns complete)
+  – Duplicate Records: 1 (removed)
+  – Data Types: 2 int, 2 float, 3 object
+• Outlier Detection (IQR Method):
+  – age: 0 outliers
+  – bmi: 9 outliers  
+  – charges: 139 outliers (right-skewed)
+• Categorical encoding applied for modeling
+
+CODE SCREENSHOT FOR CO1:
+─────────────────────────
+Run this code in Colab/Jupyter and take a screenshot of the code + output:
+
+```python
+import pandas as pd
+import numpy as np
+
+# Load the dataset
+df = pd.read_csv('insurance.csv')
+print("Dataset loaded successfully!")
+print(f"Shape: {df.shape}")
+
+# First 5 rows
+print("\n--- First 5 Rows ---")
+print(df.head())
+
+# Data types
+print("\n--- Data Types ---")
+print(df.dtypes)
+
+# Missing values
+print("\n--- Missing Values ---")
+print(df.isnull().sum())
+print(f"Total missing: {df.isnull().sum().sum()}")
+
+# Duplicates
+print(f"\n--- Duplicate Records: {df.duplicated().sum()} ---")
+
+# Outlier detection
+print("\n--- Outlier Detection (IQR) ---")
+for col in ['age', 'bmi', 'children', 'charges']:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+    outliers = df[(df[col] < lower) | (df[col] > upper)].shape[0]
+    print(f"  {col}: {outliers} outliers")
+```
+
+ALSO SCREENSHOT: outputs/co1_boxplots.png (Boxplot visualization)
+
+================================================================================
+                   SLIDE 7: CO2 — SECTION HEADER
+================================================================================
+
+PROMPT:
+Create a section divider slide with large text "CO2" in accent blue and 
+subtitle "Descriptive Statistics" in white, on a dark navy background.
+
+================================================================================
+                   SLIDE 8: CO2 — CONTENT + SCREENSHOT
+================================================================================
+
+PROMPT:
+Create a slide titled "CO2: Descriptive Statistics for Charges" with stats 
+on the left and histogram screenshot on the right. Content:
+
+• Mean:     $13,279.12
+• Median:   $9,386.16
+• Mode:     $1,121.87
+• Range:    $62,648.55
+• Std Dev:  $12,110.36
+• Variance: $146,660,811
+• Q1: $4,746 | Q2: $9,386 | Q3: $16,658
+• IQR: $11,911
+• Skewness: 1.52 (right-skewed)
+• Kurtosis: 1.60 (leptokurtic)
+
+Interpretation:
+Mean > Median confirms right-skewed distribution with high-cost outliers.
+
+CODE SCREENSHOT FOR CO2:
+─────────────────────────
+```python
+import pandas as pd
+
+df = pd.read_csv('insurance.csv')
+charges = df['charges']
+
+print("--- Descriptive Statistics for Insurance Charges ---")
+print(f"Mean:               ${charges.mean():,.2f}")
+print(f"Median:             ${charges.median():,.2f}")
+print(f"Mode:               ${charges.mode()[0]:,.2f}")
+print(f"Range:              ${charges.max() - charges.min():,.2f}")
+print(f"Variance:           ${charges.var():,.2f}")
+print(f"Standard Deviation: ${charges.std():,.2f}")
+print(f"Q1 (25th %):        ${charges.quantile(0.25):,.2f}")
+print(f"Q2 (50th %):        ${charges.quantile(0.50):,.2f}")
+print(f"Q3 (75th %):        ${charges.quantile(0.75):,.2f}")
+print(f"IQR:                ${charges.quantile(0.75) - charges.quantile(0.25):,.2f}")
+print(f"10th Percentile:    ${charges.quantile(0.10):,.2f}")
+print(f"90th Percentile:    ${charges.quantile(0.90):,.2f}")
+print(f"Skewness:           {charges.skew():.4f}")
+print(f"Kurtosis:           {charges.kurtosis():.4f}")
+```
+
+ALSO SCREENSHOT: outputs/co2_descriptive_stats.png
+
+================================================================================
+                   SLIDE 9: CO3 — SECTION HEADER
+================================================================================
+
+PROMPT:
+Create a section divider slide with large text "CO3" in accent blue and 
+subtitle "Probability and Distributions" in white.
+
+================================================================================
+                   SLIDE 10: CO3 — PROBABILITY
+================================================================================
+
+PROMPT:
+Create a slide titled "CO3: Probability Analysis" with content on left and 
+distribution plot on right. Content:
+
+Event Definitions:
+• High Charge = charges > Q3 ($16,658)
+
+Basic Probabilities:
+• P(High Charge) = 0.2498
+• P(Smoker) = 0.2049
+
+Conditional Probabilities:
+• P(High Charge | Smoker) = 0.9270
+• P(Smoker | High Charge) = 0.7605
+
+Bayes' Theorem:
+• P(Smoker|High) = P(High|Smoker) × P(Smoker) / P(High)
+• = (0.927 × 0.205) / 0.250 = 0.7605 ✓
+
+CODE SCREENSHOT FOR CO3 (Probability):
+──────────────────────────────────────
+```python
+import pandas as pd
+from scipy.stats import binom
+
+df = pd.read_csv('insurance.csv')
+n_total = len(df)
+threshold = df['charges'].quantile(0.75)
+
+high_charge = df[df['charges'] > threshold]
+smokers = df[df['smoker'] == 'yes']
+
+p_high = len(high_charge) / n_total
+p_smoker = len(smokers) / n_total
+
+high_and_smoker = df[(df['charges'] > threshold) & (df['smoker'] == 'yes')]
+p_high_given_smoker = len(high_and_smoker) / len(smokers)
+p_smoker_given_high = len(high_and_smoker) / len(high_charge)
+
+print(f"P(High Charge)          = {p_high:.4f}")
+print(f"P(Smoker)               = {p_smoker:.4f}")
+print(f"P(High | Smoker)        = {p_high_given_smoker:.4f}")
+print(f"P(Smoker | High)        = {p_smoker_given_high:.4f}")
+
+# Bayes' Theorem
+p_bayes = (p_high_given_smoker * p_smoker) / p_high
+print(f"\nBayes' Theorem Verification:")
+print(f"P(Smoker|High) = ({p_high_given_smoker:.4f} x {p_smoker:.4f}) / {p_high:.4f}")
+print(f"             = {p_bayes:.4f}")
+```
+
+================================================================================
+                   SLIDE 11: CO3 — DISTRIBUTIONS
+================================================================================
+
+PROMPT:
+Create a slide titled "CO3: Bernoulli, Binomial & Normal Distribution":
+
+Bernoulli Distribution (Smoker):
+• P(X=1) = 0.2049, P(X=0) = 0.7951
+
+Binomial Distribution (n=10, p=0.205):
+• Expected smokers in 10 people: 2.05
+• Most likely outcome: 2 smokers (P=0.302)
+
+Normal Distribution of Charges:
+• μ = $13,279, σ = $12,110
+• P(Charges < $10,000) = 0.393
+• P(Charges < $20,000) = 0.711
+• P(Charges > $30,000) = 0.084
+
+CODE SCREENSHOT FOR CO3 (Distributions):
+────────────────────────────────────────
+```python
+from scipy.stats import binom, norm
+
+# Bernoulli
+p_s = 0.2049
+print("--- Bernoulli Distribution ---")
+print(f"P(X=1) = {p_s:.4f}")
+print(f"P(X=0) = {1-p_s:.4f}")
+print(f"Mean = {p_s:.4f}, Variance = {p_s*(1-p_s):.4f}")
+
+# Binomial
+n = 10
+print(f"\n--- Binomial (n={n}, p={p_s:.4f}) ---")
+for k in range(n+1):
+    prob = binom.pmf(k, n, p_s)
+    if prob > 0.01:
+        print(f"P(X={k}) = {prob:.4f}")
+
+# Normal
+mu, sigma = 13279.12, 12110.36
+print(f"\n--- Normal Distribution ---")
+print(f"P(Charges < $10,000) = {norm.cdf(10000, mu, sigma):.4f}")
+print(f"P(Charges < $20,000) = {norm.cdf(20000, mu, sigma):.4f}")
+print(f"P(Charges > $30,000) = {1-norm.cdf(30000, mu, sigma):.4f}")
+```
+
+ALSO SCREENSHOT: outputs/co3_distributions.png
+
+================================================================================
+                   SLIDE 12: CO4 — SECTION HEADER
+================================================================================
+
+PROMPT:
+Create a section divider slide with large text "CO4" in accent blue and 
+subtitle "Statistical Inference" in white.
+
+================================================================================
+                   SLIDE 13: CO4 — CONTENT + SCREENSHOT
+================================================================================
+
+PROMPT:
+Create a slide titled "CO4: Confidence Intervals & Hypothesis Testing":
+
+Sampling Distribution (1000 samples, n=50):
+• Mean of sample means: $13,275
+• Std Error: $331.20
+
+95% Confidence Interval:
+• CI: [$12,630, $13,928]
+
+Two-Sample t-Test (Smokers vs Non-Smokers):
+• H₀: No difference in mean charges
+• Smoker mean: $32,050 vs Non-smoker: $8,441
+• t-statistic: 46.64, p-value: 1.41e-282
+• Decision: REJECT H₀
+
+Type I Error: α = 0.05 (false positive)
+Type II Error: β (false negative)
+Power of Test = 1 - β
+
+CODE SCREENSHOT FOR CO4:
+─────────────────────────
+```python
+import pandas as pd
+import numpy as np
+from scipy.stats import ttest_ind, ttest_1samp
+
+df = pd.read_csv('insurance.csv')
+charges = df['charges']
+mu = charges.mean()
+sigma = charges.std()
+n = len(df)
+
+# 95% Confidence Interval
+se = sigma / np.sqrt(n)
+ci_lower = mu - 1.96 * se
+ci_upper = mu + 1.96 * se
+print(f"95% CI: [${ci_lower:,.2f}, ${ci_upper:,.2f}]")
+
+# t-Test: Smokers vs Non-Smokers
+smoker = df[df['smoker']=='yes']['charges']
+nonsmoker = df[df['smoker']=='no']['charges']
+t_stat, p_val = ttest_ind(smoker, nonsmoker)
+
+print(f"\nSmoker mean:     ${smoker.mean():,.2f}")
+print(f"Non-smoker mean: ${nonsmoker.mean():,.2f}")
+print(f"t-statistic: {t_stat:.4f}")
+print(f"p-value:     {p_val:.2e}")
+print(f"Decision: {'Reject H0' if p_val < 0.05 else 'Fail to reject H0'}")
+
+# Error Types
+print(f"\nType I Error (alpha):  0.05")
+print(f"Type II Error (beta):  0.20")
+print(f"Power of Test:         0.80")
+```
+
+ALSO SCREENSHOT: outputs/co4_inference.png
+
+================================================================================
+                   SLIDE 14: CO5 — SECTION HEADER
+================================================================================
+
+PROMPT:
+Create a section divider slide with large text "CO5" in accent blue and 
+subtitle "Correlation and Regression Analysis" in white.
+
+================================================================================
+                   SLIDE 15: CO5 — CORRELATION
+================================================================================
+
+PROMPT:
+Create a slide titled "CO5: Correlation Analysis" with heatmap on right:
+
+Correlation with Charges:
+• smoker:   r = +0.787 (Strong positive)
+• age:      r = +0.299 (Weak positive)
+• bmi:      r = +0.198 (Weak positive)
+• children: r = +0.068 (Weak positive)
+
+Key Finding: Smoking status is the dominant predictor of insurance charges.
+
+CODE SCREENSHOT FOR CO5 (Correlation):
+──────────────────────────────────────
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = pd.read_csv('insurance.csv')
+df['smoker'] = df['smoker'].map({'yes':1, 'no':0})
+df['sex'] = df['sex'].map({'male':1, 'female':0})
+
+cols = ['age','bmi','children','smoker','charges']
+
+# Covariance Matrix
+print("--- Covariance Matrix ---")
+print(df[cols].cov().round(2))
+
+# Correlation Matrix
+print("\n--- Correlation Matrix ---")
+print(df[cols].corr().round(4))
+
+# Heatmap
+sns.heatmap(df[cols].corr(), annot=True, cmap='RdBu_r', center=0)
+plt.title('Correlation Heatmap')
+plt.tight_layout()
+plt.show()
+```
+
+ALSO SCREENSHOT: outputs/co5_correlation_heatmap.png
+
+================================================================================
+                   SLIDE 16: CO5 — REGRESSION
+================================================================================
+
+PROMPT:
+Create a slide titled "CO5: Linear Regression & Residual Analysis":
+
+Simple Linear Regression (Age vs Charges):
+• Equation: Charges = 257.72 × Age + 3165.89
+• R² = 0.089 (age alone explains 8.9%)
+• Each year of age adds ~$258 to charges
+
+Residual Analysis:
+• Mean of residuals: ~0 (correct)
+• Shapiro-Wilk p < 0.05 → residuals NOT normally distributed
+• Pattern in residuals suggests non-linearity
+
+CODE SCREENSHOT FOR CO5 (Regression):
+─────────────────────────────────────
+```python
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score
+import matplotlib.pyplot as plt
+
+X = df[['age']].values
+y = df['charges'].values
+
+model = LinearRegression()
+model.fit(X, y)
+y_pred = model.predict(X)
+
+slope = model.coef_[0]
+intercept = model.intercept_
+
+print("--- Simple Linear Regression ---")
+print(f"Slope:     {slope:.4f}")
+print(f"Intercept: {intercept:.4f}")
+print(f"Equation:  Charges = {slope:.2f} * Age + {intercept:.2f}")
+print(f"R² Score:  {r2_score(y, y_pred):.4f}")
+
+# Residuals
+residuals = y - y_pred
+print(f"\nMean of residuals: {residuals.mean():.4f}")
+print(f"Std of residuals:  {residuals.std():.2f}")
+
+# Plot
+plt.scatter(df['age'], y, alpha=0.4)
+plt.plot(sorted(df['age']), model.predict(sorted(df[['age']].values)), color='red')
+plt.xlabel('Age')
+plt.ylabel('Charges')
+plt.title('Age vs Charges - Linear Regression')
+plt.show()
+```
+
+ALSO SCREENSHOT: outputs/co5_regression.png
+
+================================================================================
+                   SLIDE 17: CO6 — SECTION HEADER
+================================================================================
+
+PROMPT:
+Create a section divider slide with large text "CO6" in accent blue and 
+subtitle "Evaluation, Visualization & Decision Making" in white.
+
+================================================================================
+                   SLIDE 18: CO6 — MODEL EVALUATION
+================================================================================
+
+PROMPT:
+Create a slide titled "CO6: Multiple Regression Model Evaluation":
+
+Train/Test Split: 80/20 (1070 / 268 samples)
+
+Model Performance:
+• MSE:  33,635,210
+• RMSE: $5,800
+• MAE:  $4,187
+• R²:   0.783 (78.3% variance explained)
+
+Feature Coefficients:
+• smoker:   +$23,648 (dominant factor)
+• children: +$425 per dependent
+• bmi:      +$336 per BMI unit
+• age:      +$257 per year
+
+Equation: Charges = -11947 + 257×age + 336×bmi + 425×children + 23648×smoker
+
+CODE SCREENSHOT FOR CO6 (Evaluation):
+─────────────────────────────────────
+```python
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+import numpy as np
+
+features = ['age','sex','bmi','children','smoker','region']
+X = df[features].values
+y = df['charges'].values
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+
+mse = mean_squared_error(y_test, y_pred)
+rmse = np.sqrt(mse)
+mae = mean_absolute_error(y_test, y_pred)
+r2 = r2_score(y_test, y_pred)
+
+print(f"MSE:  {mse:,.2f}")
+print(f"RMSE: {rmse:,.2f}")
+print(f"MAE:  {mae:,.2f}")
+print(f"R²:   {r2:.4f}")
+
+print("\nCoefficients:")
+for f, c in zip(features, model.coef_):
+    print(f"  {f}: {c:,.2f}")
+print(f"  Intercept: {model.intercept_:,.2f}")
+```
+
+ALSO SCREENSHOT: outputs/co6_actual_vs_predicted.png
+
+================================================================================
+                   SLIDE 19: CO6 — VISUALIZATIONS
+================================================================================
+
+PROMPT:
+Create a slide titled "CO6: Key Visualizations" with BMI vs Charges plot:
+
+BMI vs Charges (colored by smoker status):
+• Three distinct clusters visible:
+  1. Non-smokers (low charges, green)
+  2. Smokers with low BMI (medium charges)
+  3. Smokers with high BMI (highest risk, red)
+
+Age vs Charges:
+• Three bands of charges by age
+• Smoking amplifies the age effect
+
+Smokers vs Non-Smokers Boxplot:
+• Smokers median: ~$34,000
+• Non-smokers median: ~$7,500
+• 4.5× difference in median charges
+
+CODE SCREENSHOT FOR CO6 (Visualizations):
+─────────────────────────────────────────
+```python
+import matplotlib.pyplot as plt
+import matplotlib.patches as mpatches
+
+# Histogram of charges
+plt.figure(figsize=(8,5))
+plt.hist(df['charges'], bins=40, color='#3498db', edgecolor='white')
+plt.axvline(df['charges'].mean(), color='red', linestyle='--', label='Mean')
+plt.axvline(df['charges'].median(), color='green', linestyle='--', label='Median')
+plt.title('Distribution of Insurance Charges')
+plt.xlabel('Charges ($)')
+plt.ylabel('Frequency')
+plt.legend()
+plt.show()
+
+# BMI vs Charges (colored by smoker)
+plt.figure(figsize=(8,5))
+colors = df['smoker'].map({1:'#e74c3c', 0:'#2ecc71'})
+plt.scatter(df['bmi'], df['charges'], c=colors, alpha=0.5, s=30)
+plt.title('BMI vs Insurance Charges')
+plt.xlabel('BMI')
+plt.ylabel('Charges ($)')
+legend_el = [mpatches.Patch(color='#e74c3c', label='Smoker'),
+             mpatches.Patch(color='#2ecc71', label='Non-Smoker')]
+plt.legend(handles=legend_el)
+plt.show()
+
+# Age vs Charges
+plt.figure(figsize=(8,5))
+plt.scatter(df['age'], df['charges'], c=colors, alpha=0.5, s=30)
+plt.title('Age vs Insurance Charges')
+plt.xlabel('Age')
+plt.ylabel('Charges ($)')
+plt.legend(handles=legend_el)
+plt.show()
+```
+
+ALSO SCREENSHOTS:
+  outputs/co6_histogram_charges.png
+  outputs/co6_bmi_vs_charges.png
+  outputs/co6_age_vs_charges.png
+  outputs/co6_smoker_comparison.png
+
+================================================================================
+                   SLIDE 20: CONCLUSION & FUTURE SCOPE
+================================================================================
+
+PROMPT:
+Create a slide titled "Conclusion & Future Scope":
+
+Key Conclusions:
+1. Smoking is the #1 risk factor (3.8× higher charges)
+2. Age and BMI are secondary risk factors
+3. Linear regression achieves R² = 0.783
+4. Statistical tests confirm significant differences (p ≈ 0)
+
+Recommendations for Insurance Companies:
+• Tiered pricing based on smoking status
+• Age-adjusted premiums with annual escalation
+• Wellness incentives for BMI reduction
+• Personalized premium pricing using ML models
+
+Future Scope:
+• Advanced ML models (Random Forest, XGBoost, Neural Networks)
+• Feature engineering & interaction terms
+• Real-time premium prediction web application
+• Cluster analysis for customer segmentation
+
+================================================================================
+                   SLIDE 21: THANK YOU
+================================================================================
+
+PROMPT:
+Create a "Thank You" slide with dark background, large centered text 
+"Thank You!" with subtitle "MDSA Project | Insurance Claim Analysis"
+
+================================================================================
+                   SCREENSHOT CHECKLIST
+================================================================================
+
+Take screenshots of the following and paste into your PPT slides:
+
+  [ ] CO1 Code + Output  →  Slide 6
+  [ ] CO1 Boxplots       →  Slide 6  (outputs/co1_boxplots.png)
+  [ ] CO2 Code + Output  →  Slide 8
+  [ ] CO2 Histogram      →  Slide 8  (outputs/co2_descriptive_stats.png)
+  [ ] CO3 Code + Output  →  Slide 10 & 11
+  [ ] CO3 Distributions  →  Slide 11 (outputs/co3_distributions.png)
+  [ ] CO4 Code + Output  →  Slide 13
+  [ ] CO4 Inference Plot →  Slide 13 (outputs/co4_inference.png)
+  [ ] CO5 Code + Output  →  Slide 15 & 16
+  [ ] CO5 Heatmap        →  Slide 15 (outputs/co5_correlation_heatmap.png)
+  [ ] CO5 Regression     →  Slide 16 (outputs/co5_regression.png)
+  [ ] CO6 Code + Output  →  Slide 18 & 19
+  [ ] CO6 Actual vs Pred →  Slide 18 (outputs/co6_actual_vs_predicted.png)
+  [ ] CO6 BMI Plot       →  Slide 19 (outputs/co6_bmi_vs_charges.png)
+  [ ] CO6 Age Plot       →  Slide 19 (outputs/co6_age_vs_charges.png)
+  [ ] CO6 Smoker Boxplot →  Slide 19 (outputs/co6_smoker_comparison.png)
+  [ ] CO6 Histogram      →  Slide 19 (outputs/co6_histogram_charges.png)
+
+================================================================================
+                   TIPS FOR SCREENSHOTS
+================================================================================
+
+1. Use VS Code or Google Colab with a LIGHT THEME for clean screenshots.
+2. Set font size to 14-16 for code readability.
+3. Capture both CODE and OUTPUT in the same screenshot where possible.
+4. Use Windows Snipping Tool (Win+Shift+S) for precise cropping.
+5. Save screenshots as PNG for best quality in PPT.
+6. All plot images are already saved in the outputs/ folder — just insert them.
+
+================================================================================

@@ -1,0 +1,317 @@
+  Note : Java Input Methods:
+ ------------------------------
+ 1) Scanner class:   
+      The Scanner class of the java.util package 
+       is used to read input data from different 
+       sources.
+Syntax: 
+Scanner <object_name>= new Scanner(System.in);
+  
+
+2) buffer reader ( up exception handling)
+3) console ( not supporting some ide's)
+
+- ---------------------------------------
+
+Examples :
+
+1)  To read the name to the input
+----------------------------------
+ import java.util.Scanner;
+ (or) import java.util.*;
+ Scanner obj=new Scanner(system.in);
+ String a=obj.nextLine(); // java
+ System.out.println("My subject name is " +a);
+---------------------------------
+import java.util.Scanner;
+class ScannerDemo
+{
+   
+   public static void main(String args[])
+   {
+ Scanner obj=new Scanner(system.in);
+ System.out.println("Enter your subject name");
+ String a=obj.nextLine(); // java
+ System.out.println("My subject name is " +a);
+
+   }
+}
+ 
+2) To read the value:
+---------------------
+ Scanner obj=new Scanner(system.in);
+ System.out.println(" enter the number");
+ int num=obj.nextInt();
+ System.out.println(" the number is " +num);
+-----------------------------------------_________________________________
+Java Scanner input methods:
+1) nextInt()
+2) nextFloat()
+3) nextLine()
+4) nextByte()
+5) nextDouble()
+6) nextShort()
+7) nextLong()
+8)nextBigInteger() 
+9)nextBigDecimal()
+_______________________________________________
+
+write a  java program sum of two numbers.
+-----------------------------------------
+import java.util.Scanner;
+class Sum
+{
+   public static void main(String args[])
+  { 
+     int c;
+     Scanner obj=new Scanner(System.in);
+     System.out.println("enter a value");
+     int a=obj.nextInt();
+     System.out.println("enter b value");
+     int b=obj.nextInt();
+     c=a+b;
+     System.out.println(" the sum is " +c);
+   }
+}
+   
+2) Write a java program to calculate the simple interest.  ( si=p*t*r/100 -- int-- p t r
+                            float si)
+
+
+
+
+----------------------------------------------
+Topic 2:
+Datatypes:
+----------
+Java datatypes are two types:
+--------------------------
+1) Primitive Data type : 
+-----------------------------------------------
+        a) Numeric :  
+           I)Integer type: byte(1byte),short(2bytes),
+                      int (4bytes),long (8bytes).
+ 
+           II) Floating type: float ( 4bytes)          double(8 bytes)
+-----------------------------------------------
+        b) Non-numeric:
+              char -- 2 bytes 
+              Boolean -- true or false 
+___________________________________________________
+2) Non_Primitive Data type :  class, array, interface
+                              (co2 topics)
+---------------------------------------------------
+Programs:
+1)Write a java program to demonstrate all integer datatypes.
+    (ex: nextInt() nextByte() nextShort() nextLong())
+2)Write a java program to demonstrate all floating point datatypes.
+      (ex :nextFloat() nextDouble())
+______________________________________________________
+
+Topic 3: Java Operators:
+---------------------------
+They are 
+1)Arithmetic Operator: ( + - * / %) 
+-------------------------------------------
+2. Modulus Operator : (%)
+----------------------------------------
+3.Assignment  Operator : denoted by =
+                       (+=  -= *= /=  %=)
+---------------------------------------------
+4.Increment &Decrement Operator: ( ++ --)
+                          pre inc & post inc etc
+----------------------------------------------- 
+5. Relational operator : ( ==,!=,<,>,<=,>=  )
+---------------------------------------------
+
+6. Bitwise operator : ~  , &,|,^,<<,>>
+---------------------------------------------
+7.Logical Operator   :  && , || , !
+-------------------------------------------
+8.Conditonal operator  : ?:   
+-----------------------------------
+9.Special operator  :  . (dot symbol)
+__________________________________________________
+ 1) write a java program all AO
+ ------------------------------------
+import java.util.Scanner; 
+class ArithemeticDemo
+ {
+     public static void main(String args[])
+     {
+        Scanner obj=new Scanner(System.in);
+        System.out.println(" enter the a value");
+        int a=obj.nextInt();
+        System.out.println(" enter the b value");
+        int b=obj.nextInt(); 
+        System.out.println(" the sum is " +(a+b));
+        System.out.println(" the subtract is " +(a-b));
+        System.out.println(" the mul is " +(a*b));
+        System.out.println(" the division is " +(a/b));
+        System.out.println(" the modulus  is " +(a%b));
+     }
+}
+__________________________________________________________
+Topic 4: java control  flows:
+-------------------------------
+The are two types:
+1)Conditional statements:
+-----------------------------
+A)if statement :
+--------------------
+              Syntax: if(condition)
+                         {  
+                          //code to be executed  
+                         }
+Program : Write a java program to demonstrate the 
+          simple if statements.
+   code:
+          import java util.Scanner;
+         class SimpleIf
+          { 
+              public static void main(String args[])
+              {
+                 Scanner obj=new Scanner(System.in);
+                 System.out.println(" enter the a value");
+                  int a=obj.nextInt();
+                 if(a>10)
+                  System.out.println(" a value is big");
+              }
+        }
+           ____________________________________________
+B)if-else statement :
+--------------------
+     Syntax: if(condition)
+            {  
+               //code if condition is true  
+            }
+           else
+           {  
+            //code if condition is false  
+           }  
+          ____________________________
+Programs: 1)Write a java program to given a number is even or odd .
+ 2) Write a java program to display to give a number is positive or negative.
+3) Write a java program to given year  is leap year or not
+______________________________________
+C)if-else-if ladder :
+-------------------
+  syntax: 
+if(condition1){  
+    //code to be executed if condition1 is true  
+}else if(condition2){  
+//code to be executed if condition2 is true  
+}  
+else if(condition3){  
+//code to be executed if condition3 is true  
+}  
+...  
+else{  
+//code to be executed if all the conditions are false  
+}  
+             --------------------
+Program: 1)Java program to check if an integer variable's value is equal to 10 or 15 or 20 using if else if statement.
+
+2) Write a java program to display the students grades using if else ladder statement.
+_____________________________________________________
+D)nested if statement
+--------------------
+ Syntax:
+  ------
+
+          if(condition)
+             {    
+                //code to be executed    
+                if(condition)
+               {  
+             //code to be executed    
+                }    
+             }  
+
+                 -------------------
+
+Program:
+1) write a java program  Check if three numbers are equal or not .  
+    ( read the input values a=10 b=10 c=10
+                   write condition if(a==b) 
+                                   if(a==c) etc)
+--------------------------------------------------
+2)switch statements
+
+The Java switch statement executes one statement 
+from multiple conditions. 
+It is like if-else-if ladder statement.
+SYNTAX:
+switch(expression){    
+case value1:    
+ //code to be executed;    
+ break;  //optional  
+case value2:    
+ //code to be executed;    
+ break;  //optional  
+......    
+    
+default:     
+ code to be executed if all cases are not matched;    
+}    
+
+Program:
+ Write a java program to perform all arithmetic operators using switch case statement.
+  
+_______________________________________________________
+Topic 5 : Looping statements:
+-----------------------------
+They are 
+1) while loop:
+2) do-while loop:
+3) for loop:
+      a) nested for loop:
+4) for each loop
+
+____________________________________
+
+Program :  1) while loop: ( 1 to 5 numbers)
+             class DemoWhile
+             {
+                public static void main(String args[])
+               {
+                   int i=1;  // or scanner class
+                   while(i<=5)
+                  {
+                    System.out.println(i);
+                     i++;  // i=i+1;
+                  }
+               }
+           }
+
+---------------------------------------------
+1) write a java program to print  1 to 20 even numbers using all loops
+2) To print following output: (nested for loop)
+
+   1
+   1 2
+   1 2 3
+   1 2 3 4
+   1 2 3 4 5
+
+Topic 6: 
+         1) break statements:
+
+        syntax: break;
+-----------------------------------------
+       2) continue statements:
+   
+          syntax: continue;
+----------------------------------------------------
+            
+Programs:
+
+ 1) Write a java program the condition is 1 to 10 numbers using break statement to print 1 to 5 numbers.
+
+2)Write a java program the condition is 1 to 10 numbers using continue statement to skip the 6th number
+_________________________________________
+
+ 
+
+
+ 

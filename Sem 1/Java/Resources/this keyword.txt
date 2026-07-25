@@ -1,0 +1,41 @@
+Topic: this keyword in  java
+--------------------------------
+ this is a reference variable that refers 
+ to the current object.
+
+ this keyword usages:
+ 1) this can be used to refer current class 
+   instance variable.
+
+Program :
+-------
+
+// instance variables
+
+ class Student
+ {  
+	int rollno;  
+	String name;    
+	Student(int rollno,String name)
+       {  
+	 this.rollno=rollno;  
+	 this.name=name;  
+       }  
+	void display()
+	{
+	     System.out.println(rollno+" "+name);
+	}  
+}  
+  
+class TestThis
+{  
+public static void main(String args[])
+{  
+Student s1=new Student(1,"jai");  
+Student s2=new Student(2,"ram");  
+s1.display();  
+s2.display();  
+}
+}  
+-----------------------------------------------
+

@@ -1,0 +1,103 @@
+TOPIC : Java Final keyword:
+---------------------------
+The final keyword in java is used to restrict the
+user. The java final keyword can be used in many 
+context.
+
+Final can be :
+
+--> varaible
+---> method
+---> class
+ The final keyword can be appiled with the
+variables , a final varaible that have
+no value. It is called balnk final varible or
+uninitialized final variable. It can be initilized 
+in the constructor only.
+
+The balnk final varaible can be static also
+which will be initialized in the static 
+bloc only.
+
+1. Java final Variable:
+--------------------------------
+In Java, we cannot change the value of a final variable.
+
+Program :
+
+class FinalVaraible
+{
+  public static void main(String[] args) 
+  {
+
+    // create a final variable
+    final int AGE = 32;
+
+    // try to change the final variable
+    AGE = 45;
+    System.out.println("Age: " + AGE);
+  }
+}
+
+____________________________________________________________
+
+2. Java final Method 
+------------------------------
+
+-> In Java, the final method cannot be overridden by the child class.
+
+Program :
+
+class FinalMethod
+{
+    // create a final method
+    public final void display() 
+    {
+      System.out.println("This is a final method.");
+    }
+}
+
+class Test extends FinalMethod
+{
+  // try to override final method
+  public final void display() 
+{
+    System.out.println("The final method is overridden.");
+  }
+
+  public static void main(String[] args) {
+    Test obj = new Test();
+    obj.display();
+  }
+}
+------------------------------------------------------------------------
+
+3) Java Final class:
+
+In Java, the final class cannot be inherited by another class.
+
+Program :
+
+// create a final class
+final class FinalClass 
+{
+  public void display() 
+  {
+    System.out.println("This is a final method.");
+  }
+}
+
+// try to extend the final class
+class Test extends FinalClass 
+{
+   public  void display() 
+   {
+    System.out.println("The final method is overridden.");
+   }
+
+  public static void main(String[] args) 
+  {
+    Test obj = new Test();
+    obj.display();
+  }
+}

@@ -1,0 +1,48 @@
+1)
+// java command line arguments 
+ class SumCommandLine 
+  {
+    public static void main(String[] args) 
+    {
+        // Check if exactly two arguments are provided
+        if (args.length != 2) 
+        {
+            System.out.println("Please enter exactly two numbers.");
+            return;
+        }
+
+        // Convert command line arguments from String to int
+        int num1 = Integer.parseInt(args[0]);
+        int num2 = Integer.parseInt(args[1]);
+
+        // Calculate sum
+        int sum = num1 + num2;
+
+        // Display result
+        System.out.println("The sum of " + num1 + " and " + num2 + " is: " + sum);
+    }
+}
+_____________________________________________________________
+
+2)  Using BufferedReader :
+-----------------------------
+
+
+code :
+
+import java.io.*;
+
+class BufferedReaderExample 
+ {
+    public static void main(String[] args) 
+    {
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+
+        System.out.print("Enter a number: ");
+        int num = Integer.parseInt(br.readLine());
+
+        System.out.println("You entered: " + num);
+    }
+}
+__________________________________________________________________________
+

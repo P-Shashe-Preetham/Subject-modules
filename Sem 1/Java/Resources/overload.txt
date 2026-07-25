@@ -1,0 +1,23 @@
+ constructor overloading:
+
+
+   class TestOverload
+   {
+       void TestOverload(int a,int b)
+       {
+          int c=a+b;
+          System.out.println(c);
+       }
+       void TestOverload(int p,int q,int r)
+       {
+          int s=p+q+r;
+          System.out.println(s);
+       }
+        
+     public static void main(String args[])
+     {
+        TestOverload obj=new TestOverload();
+        obj.TestOverload(10,20);
+        obj.TestOverload(50,60,70);
+     }
+}

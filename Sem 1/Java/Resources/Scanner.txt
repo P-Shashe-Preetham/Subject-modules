@@ -1,0 +1,63 @@
+Java input methods:
+
+1) Java Scanner class:
+
+  The Scanner class of the java.util package 
+    is used to read input data from different 
+    sources.
+_________________________________________________
+
+Syntax:
+//creates an object of Scanner class
+Scanner obj= new Scanner(System.in);
+________________________________________________
+
+Example:1 (Input to names)
+Scanner obj=new Scanner(System.in);
+System.out.println("enter your name");
+String name=obj.nextLine();
+System.out.println("My name is " +name);
+
+_______________________________________________
+
+Example 2:(input to integer value)
+Scanner obj=new Scanner(System.in);
+System.out.println("enter x value");
+int x=obj.nextInt();
+System.out.println("x value is " +x);
+
+
+________________________________________
+
+java Scanner input methods:
+
+1) nextInt()  --- integer values
+2) nextFloat()---- decimal values
+3) nextLine() ------ reads text lines from keyboard
+4) nextByte()--------
+5) nextDouble()
+6) nextShort()
+7) nextLong()
+8)nextBigInteger() 
+9)nextBigDecimal()
+___________________________________________________
+
+
+ import java.util.*;
+ class Sample
+ {
+   public static void main(String args[])
+   {
+      Scanner csdc=new Scanner(System.in);
+      System.out.println("enter x value");
+      int x=csdc.nextInt(); // 
+      System.out.println("The x value is" +x);
+      
+  }
+}
+----------------------------
+
+
+
+
+

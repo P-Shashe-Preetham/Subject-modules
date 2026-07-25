@@ -1,0 +1,119 @@
+================================================================================
+  CO1: DATA UNDERSTANDING AND PREPROCESSING
+  MDSA Project — Insurance Claim Analysis
+================================================================================
+
+PPT SLIDE PROMPT (Section Header):
+───────────────────────────────────
+Create a section divider slide with large text "CO1" in accent blue and 
+subtitle "Data Understanding and Preprocessing" in white, on a dark 
+navy background.
+
+
+PPT SLIDE PROMPT (Content Slide):
+─────────────────────────────────
+Create a slide titled "CO1: Data Understanding & Preprocessing" with content 
+on the left and a code output screenshot on the right. Content:
+
+• Dataset loaded with pd.read_csv('insurance.csv')
+• Shape: 1338 rows × 7 columns
+• Data Quality Assessment:
+  – Missing Values: 0 (all columns complete)
+  – Duplicate Records: 1 (removed)
+  – Data Types: 2 int, 2 float, 3 object
+• Outlier Detection (IQR Method):
+  – age: 0 outliers
+  – bmi: 9 outliers  
+  – charges: 139 outliers (right-skewed)
+• Categorical encoding applied for modeling
+
+Insert screenshot of outputs/co1_boxplots.png on the right side.
+
+
+CODE TO SCREENSHOT:
+───────────────────
+Run this code in Google Colab / Jupyter and screenshot the code + output:
+
+```python
+import pandas as pd
+import numpy as np
+
+# Load the dataset
+df = pd.read_csv('insurance.csv')
+print("Dataset loaded successfully!")
+print(f"Shape: {df.shape}")
+
+# First 5 rows
+print("\n--- First 5 Rows ---")
+print(df.head())
+
+# Data types
+print("\n--- Data Types ---")
+print(df.dtypes)
+
+# Missing values
+print("\n--- Missing Values ---")
+print(df.isnull().sum())
+print(f"Total missing: {df.isnull().sum().sum()}")
+
+# Duplicates
+print(f"\n--- Duplicate Records: {df.duplicated().sum()} ---")
+
+# Outlier detection
+print("\n--- Outlier Detection (IQR) ---")
+for col in ['age', 'bmi', 'children', 'charges']:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+    outliers = df[(df[col] < lower) | (df[col] > upper)].shape[0]
+    print(f"  {col}: {outliers} outliers")
+```
+
+
+EXPECTED OUTPUT:
+────────────────
+Dataset loaded successfully!
+Shape: (1338, 7)
+
+--- First 5 Rows ---
+   age     sex     bmi  children smoker     region      charges
+0   19  female  27.900         0    yes  southwest  16884.92400
+1   18    male  33.770         1     no  southeast   1725.55230
+2   28    male  33.000         3     no  southeast   4449.46200
+3   33    male  22.705         0     no  northwest  21984.47061
+4   32    male  28.880         0     no  northwest   3866.85520
+
+--- Data Types ---
+age           int64
+sex          object
+bmi         float64
+children      int64
+smoker       object
+region       object
+charges     float64
+
+--- Missing Values ---
+age         0
+sex         0
+bmi         0
+children    0
+smoker      0
+region      0
+charges     0
+Total missing: 0
+
+--- Duplicate Records: 1 ---
+
+--- Outlier Detection (IQR) ---
+  age: 0 outliers
+  bmi: 9 outliers
+  children: 0 outliers
+  charges: 139 outliers
+
+
+PLOT TO INSERT:
+───────────────
+  outputs/co1_boxplots.png  →  Boxplots of Age, BMI, and Charges
+================================================================================

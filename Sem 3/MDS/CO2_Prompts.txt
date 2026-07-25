@@ -1,0 +1,93 @@
+================================================================================
+  CO2: DESCRIPTIVE STATISTICS
+  MDSA Project — Insurance Claim Analysis
+================================================================================
+
+PPT SLIDE PROMPT (Section Header):
+───────────────────────────────────
+Create a section divider slide with large text "CO2" in accent blue and 
+subtitle "Descriptive Statistics" in white, on a dark navy background.
+
+
+PPT SLIDE PROMPT (Content Slide):
+─────────────────────────────────
+Create a slide titled "CO2: Descriptive Statistics for Charges" with stats 
+on the left and histogram screenshot on the right. Content:
+
+• Mean:     $13,279.12
+• Median:   $9,386.16
+• Mode:     $1,121.87
+• Range:    $62,648.55
+• Std Dev:  $12,110.36
+• Variance: $146,660,811
+• Q1: $4,746 | Q2: $9,386 | Q3: $16,658
+• IQR: $11,911
+• Skewness: 1.52 (right-skewed)
+• Kurtosis: 1.60 (leptokurtic)
+
+Interpretation:
+Mean > Median confirms right-skewed distribution with high-cost outliers.
+High standard deviation indicates large variability in insurance charges.
+
+Insert screenshot of outputs/co2_descriptive_stats.png on the right side.
+
+
+CODE TO SCREENSHOT:
+───────────────────
+Run this code in Google Colab / Jupyter and screenshot the code + output:
+
+```python
+import pandas as pd
+
+df = pd.read_csv('insurance.csv')
+charges = df['charges']
+
+print("--- Descriptive Statistics for Insurance Charges ---")
+print(f"Mean:               ${charges.mean():,.2f}")
+print(f"Median:             ${charges.median():,.2f}")
+print(f"Mode:               ${charges.mode()[0]:,.2f}")
+print(f"Range:              ${charges.max() - charges.min():,.2f}")
+print(f"Variance:           ${charges.var():,.2f}")
+print(f"Standard Deviation: ${charges.std():,.2f}")
+print(f"Q1 (25th %):        ${charges.quantile(0.25):,.2f}")
+print(f"Q2 (50th %):        ${charges.quantile(0.50):,.2f}")
+print(f"Q3 (75th %):        ${charges.quantile(0.75):,.2f}")
+print(f"IQR:                ${charges.quantile(0.75) - charges.quantile(0.25):,.2f}")
+print(f"10th Percentile:    ${charges.quantile(0.10):,.2f}")
+print(f"90th Percentile:    ${charges.quantile(0.90):,.2f}")
+print(f"Skewness:           {charges.skew():.4f}")
+print(f"Kurtosis:           {charges.kurtosis():.4f}")
+
+print("\n--- Interpretation ---")
+print(f"Mean (${charges.mean():,.2f}) > Median (${charges.median():,.2f})")
+print("This confirms a right-skewed distribution with high-cost outliers.")
+```
+
+
+EXPECTED OUTPUT:
+────────────────
+--- Descriptive Statistics for Insurance Charges ---
+Mean:               $13,279.12
+Median:             $9,386.16
+Mode:               $1,121.87
+Range:              $62,648.55
+Variance:           $146,660,811.01
+Standard Deviation: $12,110.36
+Q1 (25th %):        $4,746.34
+Q2 (50th %):        $9,386.16
+Q3 (75th %):        $16,657.72
+IQR:                $11,911.37
+10th Percentile:    $2,358.52
+90th Percentile:    $34,832.74
+Skewness:           1.5154
+Kurtosis:           1.6042
+
+--- Interpretation ---
+Mean ($13,279.12) > Median ($9,386.16)
+This confirms a right-skewed distribution with high-cost outliers.
+
+
+PLOT TO INSERT:
+───────────────
+  outputs/co2_descriptive_stats.png  →  Histogram + Boxplot of Charges
+================================================================================
