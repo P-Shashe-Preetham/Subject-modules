@@ -1,0 +1,1358 @@
+
+============================================================================
+COURSE NAME: DATABASE SYSTEM ENGINEERING AND DISTRIBUTED BACKEND DEVELOPMENT 
+============================================================================
+
+                          SKILL SESSION NUMBER 4 AND 5 
+
+================================================================================
+
+
+================================================================================
+        MONGODB ATLAS - BANK TRANSACTION DATABASE
+================================================================================
+
+EXPERIMENT TITLE:
+Bank Transaction Management Using MongoDB Atlas Data Explorer
+
+OBJECTIVE:
+To create a bank database using MongoDB Atlas, store customer
+and transaction information in separate collections, perform
+queries similar to SQL JOIN operations, and execute complex
+transaction-analysis queries.
+
+PLATFORM:
+MongoDB Atlas
+MongoDB Atlas Data Explorer
+
+DATABASE:
+bankdb
+
+COLLECTIONS:
+1. customers
+2. transactions
+
+
+====================================================================
+PART 1: OPEN MONGODB ATLAS
+====================================================================
+
+STEP 1:
+Open MongoDB Atlas.
+
+STEP 2:
+Login to your MongoDB Atlas account.
+
+STEP 3:
+Open your Project.
+
+STEP 4:
+Select:
+
+    Database
+        |
+        +---- Clusters
+                  |
+                  +---- Browse Collections
+
+STEP 5:
+Click:
+
+    Create Database
+
+
+Database Name:
+
+    bankdb
+
+Collection Name:
+
+    customers
+
+Click:
+
+    Create
+
+
+MongoDB Atlas creates the database and first collection.
+MongoDB databases contain collections, and collections contain
+BSON documents.
+
+
+====================================================================
+PART 2: CREATE SECOND COLLECTION
+====================================================================
+
+Open:
+
+    bankdb
+
+Click:
+
+    + Create Collection
+
+Enter:
+
+    transactions
+
+Click:
+
+    Create Collection
+
+
+Final structure:
+
+    bankdb
+       |
+       +---- customers
+       |
+       +---- transactions
+
+
+IMPORTANT:
+MongoDB uses COLLECTIONS instead of SQL TABLES.
+
+For this experiment:
+
+SQL equivalent             MongoDB equivalent
+------------------------------------------------
+Customer table       ->    customers collection
+Transaction table    ->    transactions collection
+
+The common field:
+
+    customer_id
+
+is used to connect the two collections.
+
+
+====================================================================
+PART 3: INSERT CUSTOMER DATA
+====================================================================
+
+Open:
+
+    bankdb
+       |
+       +---- customers
+              |
+              +---- Documents
+
+Click:
+
+    Add Data
+       |
+       +---- Insert Document
+
+Insert the following documents one by one.
+
+
+CUSTOMER 1
+--------------------------------------------------------------------
+
+{
+  "customer_id": 101,
+  "name": "Ravi Kumar",
+  "city": "Hyderabad",
+  "account_type": "Savings",
+  "balance": 85000,
+  "status": "Active"
+}
+
+
+CUSTOMER 2
+--------------------------------------------------------------------
+
+{
+  "customer_id": 102,
+  "name": "Priya Sharma",
+  "city": "Vijayawada",
+  "account_type": "Current",
+  "balance": 125000,
+  "status": "Active"
+}
+
+
+CUSTOMER 3
+--------------------------------------------------------------------
+
+{
+  "customer_id": 103,
+  "name": "Arjun Reddy",
+  "city": "Hyderabad",
+  "account_type": "Savings",
+  "balance": 45000,
+  "status": "Active"
+}
+
+
+CUSTOMER 4
+--------------------------------------------------------------------
+
+{
+  "customer_id": 104,
+  "name": "Sneha Rao",
+  "city": "Warangal",
+  "account_type": "Savings",
+  "balance": 210000,
+  "status": "Active"
+}
+
+
+CUSTOMER 5
+--------------------------------------------------------------------
+
+{
+  "customer_id": 105,
+  "name": "Kiran Kumar",
+  "city": "Guntur",
+  "account_type": "Current",
+  "balance": 65000,
+  "status": "Inactive"
+}
+
+
+CUSTOMER 6
+--------------------------------------------------------------------
+
+{
+  "customer_id": 106,
+  "name": "Anjali Singh",
+  "city": "Hyderabad",
+  "account_type": "Savings",
+  "balance": 175000,
+  "status": "Active"
+}
+
+
+CUSTOMER 7
+--------------------------------------------------------------------
+
+{
+  "customer_id": 107,
+  "name": "Rahul Verma",
+  "city": "Bengaluru",
+  "account_type": "Current",
+  "balance": 95000,
+  "status": "Active"
+}
+
+
+CUSTOMER 8
+--------------------------------------------------------------------
+
+{
+  "customer_id": 108,
+  "name": "Meena Devi",
+  "city": "Chennai",
+  "account_type": "Savings",
+  "balance": 320000,
+  "status": "Active"
+}
+
+
+====================================================================
+PART 4: INSERT TRANSACTION DATA
+====================================================================
+
+Open:
+
+    bankdb
+       |
+       +---- transactions
+
+Click:
+
+    Add Data
+       |
+       +---- Insert Document
+
+
+TRANSACTION 1
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1001,
+  "customer_id": 101,
+  "type": "Deposit",
+  "amount": 25000,
+  "mode": "UPI",
+  "date": "2026-08-01",
+  "status": "Success"
+}
+
+
+TRANSACTION 2
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1002,
+  "customer_id": 101,
+  "type": "Withdrawal",
+  "amount": 10000,
+  "mode": "ATM",
+  "date": "2026-08-02",
+  "status": "Success"
+}
+
+
+TRANSACTION 3
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1003,
+  "customer_id": 102,
+  "type": "Deposit",
+  "amount": 50000,
+  "mode": "NEFT",
+  "date": "2026-08-02",
+  "status": "Success"
+}
+
+
+TRANSACTION 4
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1004,
+  "customer_id": 102,
+  "type": "Withdrawal",
+  "amount": 15000,
+  "mode": "ATM",
+  "date": "2026-08-03",
+  "status": "Success"
+}
+
+
+TRANSACTION 5
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1005,
+  "customer_id": 103,
+  "type": "Deposit",
+  "amount": 30000,
+  "mode": "UPI",
+  "date": "2026-08-03",
+  "status": "Success"
+}
+
+
+TRANSACTION 6
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1006,
+  "customer_id": 103,
+  "type": "Withdrawal",
+  "amount": 5000,
+  "mode": "ATM",
+  "date": "2026-08-04",
+  "status": "Success"
+}
+
+
+TRANSACTION 7
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1007,
+  "customer_id": 104,
+  "type": "Deposit",
+  "amount": 100000,
+  "mode": "NEFT",
+  "date": "2026-08-04",
+  "status": "Success"
+}
+
+
+TRANSACTION 8
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1008,
+  "customer_id": 104,
+  "type": "Withdrawal",
+  "amount": 25000,
+  "mode": "ATM",
+  "date": "2026-08-05",
+  "status": "Success"
+}
+
+
+TRANSACTION 9
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1009,
+  "customer_id": 105,
+  "type": "Deposit",
+  "amount": 15000,
+  "mode": "UPI",
+  "date": "2026-08-05",
+  "status": "Success"
+}
+
+
+TRANSACTION 10
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1010,
+  "customer_id": 106,
+  "type": "Deposit",
+  "amount": 75000,
+  "mode": "NEFT",
+  "date": "2026-08-06",
+  "status": "Success"
+}
+
+
+TRANSACTION 11
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1011,
+  "customer_id": 106,
+  "type": "Withdrawal",
+  "amount": 20000,
+  "mode": "ATM",
+  "date": "2026-08-06",
+  "status": "Success"
+}
+
+
+TRANSACTION 12
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1012,
+  "customer_id": 107,
+  "type": "Deposit",
+  "amount": 40000,
+  "mode": "IMPS",
+  "date": "2026-08-07",
+  "status": "Success"
+}
+
+
+TRANSACTION 13
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1013,
+  "customer_id": 107,
+  "type": "Withdrawal",
+  "amount": 12000,
+  "mode": "ATM",
+  "date": "2026-08-07",
+  "status": "Success"
+}
+
+
+TRANSACTION 14
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1014,
+  "customer_id": 108,
+  "type": "Deposit",
+  "amount": 150000,
+  "mode": "NEFT",
+  "date": "2026-08-08",
+  "status": "Success"
+}
+
+
+TRANSACTION 15
+--------------------------------------------------------------------
+
+{
+  "transaction_id": 1015,
+  "customer_id": 108,
+  "type": "Withdrawal",
+  "amount": 30000,
+  "mode": "ATM",
+  "date": "2026-08-08",
+  "status": "Success"
+}
+
+
+====================================================================
+PART 5: VERIFY DATA
+====================================================================
+
+Go to:
+
+    bankdb
+       |
+       +---- customers
+
+You should see:
+
+    8 documents
+
+
+Then:
+
+    bankdb
+       |
+       +---- transactions
+
+You should see:
+
+    15 documents
+
+
+====================================================================
+QUERY 1: DISPLAY ALL CUSTOMERS
+====================================================================
+
+ATLAS DATA EXPLORER:
+
+Open:
+
+    customers
+       |
+       +---- Documents
+
+Filter:
+
+{}
+
+Click:
+
+    Find
+
+
+EXPECTED OUTPUT:
+
+8 customer documents.
+
+
+====================================================================
+QUERY 2: FIND ACTIVE CUSTOMERS
+====================================================================
+
+Filter:
+
+{
+  "status": "Active"
+}
+
+
+EXPECTED:
+
+Ravi Kumar
+Priya Sharma
+Arjun Reddy
+Sneha Rao
+Anjali Singh
+Rahul Verma
+Meena Devi
+
+
+====================================================================
+QUERY 3: FIND CUSTOMERS WITH BALANCE GREATER THAN 100000
+====================================================================
+
+Filter:
+
+{
+  "balance": {
+    "$gt": 100000
+  }
+}
+
+
+EXPECTED:
+
+Priya Sharma
+Sneha Rao
+Anjali Singh
+Meena Devi
+
+
+====================================================================
+QUERY 4: FIND HYDERABAD CUSTOMERS
+====================================================================
+
+Filter:
+
+{
+  "city": "Hyderabad"
+}
+
+
+EXPECTED:
+
+Ravi Kumar
+Arjun Reddy
+Anjali Singh
+
+
+====================================================================
+QUERY 5: FIND SAVINGS ACCOUNT CUSTOMERS
+====================================================================
+
+Filter:
+
+{
+  "account_type": "Savings"
+}
+
+
+EXPECTED:
+
+Ravi Kumar
+Arjun Reddy
+Sneha Rao
+Anjali Singh
+Meena Devi
+
+
+====================================================================
+QUERY 6: FIND TRANSACTIONS GREATER THAN 20000
+====================================================================
+
+Open:
+
+    transactions
+       |
+       +---- Documents
+
+Filter:
+
+{
+  "amount": {
+    "$gt": 20000
+  }
+}
+
+
+EXPECTED TRANSACTIONS:
+
+1001
+1003
+1005
+1007
+1008
+1010
+1012
+1014
+
+
+====================================================================
+QUERY 7: FIND DEPOSITS
+====================================================================
+
+Filter:
+
+{
+  "type": "Deposit"
+}
+
+
+EXPECTED:
+
+1001
+1003
+1005
+1007
+1009
+1010
+1012
+1014
+
+
+====================================================================
+QUERY 8: FIND ATM TRANSACTIONS
+====================================================================
+
+Filter:
+
+{
+  "mode": "ATM"
+}
+
+
+EXPECTED:
+
+1002
+1004
+1006
+1008
+1011
+1013
+1015
+
+
+====================================================================
+QUERY 9: FIND DEPOSITS GREATER THAN 50000
+====================================================================
+
+Filter:
+
+{
+  "type": "Deposit",
+  "amount": {
+    "$gt": 50000
+  }
+}
+
+
+EXPECTED:
+
+1007
+1010
+1014
+
+
+====================================================================
+QUERY 10: FIND HYDERABAD CUSTOMERS WITH HIGH BALANCE
+====================================================================
+
+Filter:
+
+{
+  "city": "Hyderabad",
+  "balance": {
+    "$gt": 100000
+  }
+}
+
+
+EXPECTED:
+
+Anjali Singh
+
+
+====================================================================
+QUERY 11: FIND CUSTOMERS IN MULTIPLE CITIES
+====================================================================
+
+Filter:
+
+{
+  "city": {
+    "$in": [
+      "Hyderabad",
+      "Vijayawada",
+      "Warangal"
+    ]
+  }
+}
+
+
+EXPECTED:
+
+Ravi Kumar
+Priya Sharma
+Arjun Reddy
+Sneha Rao
+Anjali Singh
+
+
+====================================================================
+QUERY 12: SORT CUSTOMERS BY BALANCE
+====================================================================
+
+Use:
+
+    Aggregations
+
+Add Stage:
+
+    $sort
+
+Enter:
+
+{
+  "balance": -1
+}
+
+
+EXPECTED ORDER:
+
+Meena Devi          320000
+Sneha Rao            210000
+Anjali Singh         175000
+Priya Sharma         125000
+Rahul Verma           95000
+Ravi Kumar            85000
+Kiran Kumar           65000
+Arjun Reddy           45000
+
+
+====================================================================
+QUERY 13: CALCULATE TOTAL TRANSACTION AMOUNT
+====================================================================
+
+Go to:
+
+    transactions
+       |
+       +---- Aggregations
+
+Add Stage:
+
+    $group
+
+Enter:
+
+{
+  "_id": null,
+  "total_amount": {
+    "$sum": "$amount"
+  }
+}
+
+
+EXPECTED:
+
+    total_amount = 632000
+
+
+====================================================================
+QUERY 14: CALCULATE AVERAGE TRANSACTION AMOUNT
+====================================================================
+
+Aggregation:
+
+{
+  "_id": null,
+  "average_amount": {
+    "$avg": "$amount"
+  }
+}
+
+
+EXPECTED:
+
+    average_amount = 42133.33
+
+
+====================================================================
+QUERY 15: TOTAL TRANSACTION AMOUNT BY TYPE
+====================================================================
+
+Aggregation:
+
+[
+  {
+    "$group": {
+      "_id": "$type",
+      "total_amount": {
+        "$sum": "$amount"
+      }
+    }
+  }
+]
+
+
+EXPECTED:
+
+Deposit:
+
+    485000
+
+Withdrawal:
+
+    147000
+
+
+====================================================================
+QUERY 16: NUMBER OF TRANSACTIONS PER CUSTOMER
+====================================================================
+
+Aggregation:
+
+[
+  {
+    "$group": {
+      "_id": "$customer_id",
+      "transaction_count": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$sort": {
+      "transaction_count": -1
+    }
+  }
+]
+
+
+EXPECTED:
+
+101     2
+102     2
+103     2
+104     2
+106     2
+107     2
+108     2
+105     1
+
+
+====================================================================
+QUERY 17: CUSTOMER + TRANSACTION JOIN
+====================================================================
+
+OBJECTIVE:
+
+Display customer details together with their transactions.
+
+MongoDB equivalent of SQL JOIN:
+
+    $lookup
+
+
+Go to:
+
+    transactions
+       |
+       +---- Aggregations
+
+Add Stage:
+
+    $lookup
+
+
+Enter:
+
+{
+  "from": "customers",
+  "localField": "customer_id",
+  "foreignField": "customer_id",
+  "as": "customer_details"
+}
+
+
+Then add:
+
+    $unwind
+
+
+Enter:
+
+"$customer_details"
+
+
+The complete pipeline:
+
+[
+  {
+    "$lookup": {
+      "from": "customers",
+      "localField": "customer_id",
+      "foreignField": "customer_id",
+      "as": "customer_details"
+    }
+  },
+  {
+    "$unwind": "$customer_details"
+  }
+]
+
+
+EXPECTED OUTPUT:
+
+Transaction:
+
+    1001
+
+Customer:
+
+    Ravi Kumar
+
+Amount:
+
+    25000
+
+Type:
+
+    Deposit
+
+
+====================================================================
+QUERY 18: DISPLAY CUSTOMER NAME AND TRANSACTION AMOUNT
+====================================================================
+
+Use:
+
+$lookup
++
+$unwind
++
+$project
+
+
+Pipeline:
+
+[
+  {
+    "$lookup": {
+      "from": "customers",
+      "localField": "customer_id",
+      "foreignField": "customer_id",
+      "as": "customer"
+    }
+  },
+  {
+    "$unwind": "$customer"
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "transaction_id": 1,
+      "customer_name": "$customer.name",
+      "city": "$customer.city",
+      "type": 1,
+      "amount": 1,
+      "mode": 1
+    }
+  }
+]
+
+
+EXPECTED OUTPUT:
+
+{
+  "transaction_id": 1001,
+  "customer_name": "Ravi Kumar",
+  "city": "Hyderabad",
+  "type": "Deposit",
+  "amount": 25000,
+  "mode": "UPI"
+}
+
+
+====================================================================
+QUERY 19: TOTAL TRANSACTION AMOUNT FOR EACH CUSTOMER
+====================================================================
+
+OBJECTIVE:
+
+Find the total amount transacted by each customer.
+
+Pipeline:
+
+[
+  {
+    "$group": {
+      "_id": "$customer_id",
+      "total_transaction": {
+        "$sum": "$amount"
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "customers",
+      "localField": "_id",
+      "foreignField": "customer_id",
+      "as": "customer"
+    }
+  },
+  {
+    "$unwind": "$customer"
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "customer_id": "$_id",
+      "customer_name": "$customer.name",
+      "total_transaction": 1
+    }
+  },
+  {
+    "$sort": {
+      "total_transaction": -1
+    }
+  }
+]
+
+
+EXPECTED TOP RESULTS:
+
+Meena Devi       180000
+Sneha Rao        125000
+Anjali Singh      95000
+Priya Sharma      65000
+
+
+====================================================================
+QUERY 20: COMPLEX BANK TRANSACTION REPORT
+====================================================================
+
+OBJECTIVE:
+
+Find customers whose:
+
+1. Account is Active
+2. Balance is greater than 80000
+3. They have at least one transaction
+4. Display customer name
+5. Display city
+6. Display account balance
+7. Calculate total transaction amount
+
+
+PIPELINE:
+
+[
+  {
+    "$match": {
+      "status": "Active",
+      "balance": {
+        "$gt": 80000
+      }
+    }
+  },
+  {
+    "$lookup": {
+      "from": "transactions",
+      "localField": "customer_id",
+      "foreignField": "customer_id",
+      "as": "transactions"
+    }
+  },
+  {
+    "$unwind": "$transactions"
+  },
+  {
+    "$group": {
+      "_id": "$customer_id",
+      "customer_name": {
+        "$first": "$name"
+      },
+      "city": {
+        "$first": "$city"
+      },
+      "balance": {
+        "$first": "$balance"
+      },
+      "total_transactions": {
+        "$sum": "$transactions.amount"
+      },
+      "transaction_count": {
+        "$sum": 1
+      }
+    }
+  },
+  {
+    "$sort": {
+      "total_transactions": -1
+    }
+  }
+]
+
+
+EXPECTED RESULT:
+
+The report displays:
+
+    Customer ID
+    Customer Name
+    City
+    Account Balance
+    Total Transaction Amount
+    Transaction Count
+
+
+====================================================================
+IMPORTANT MONGODB EQUIVALENTS
+====================================================================
+
+SQL CONCEPT                  MONGODB
+
+CREATE DATABASE          ->   Create Database in Atlas
+
+CREATE TABLE            ->   Create Collection
+
+INSERT                  ->   Add Data / Insert Document
+
+SELECT                  ->   find()
+
+WHERE                   ->   find() filter
+
+AND                     ->   $and / multiple fields
+
+OR                      ->   $or
+
+IN                      ->   $in
+
+>                       ->   $gt
+
+<                       ->   $lt
+
+>=                      ->   $gte
+
+<=                      ->   $lte
+
+GROUP BY                ->   $group
+
+ORDER BY                ->   $sort
+
+JOIN                    ->   $lookup
+
+HAVING                  ->   $match after $group
+
+COUNT                   ->   $sum: 1
+
+SUM                     ->   $sum
+
+AVERAGE                 ->   $avg
+
+
+====================================================================
+ATLAS DATA EXPLORER EXECUTION FLOW
+====================================================================
+
+START
+  |
+  v
+Login to MongoDB Atlas
+  |
+  v
+Select Project
+  |
+  v
+Database
+  |
+  v
+Browse Collections
+  |
+  v
+Create Database
+  |
+  v
+bankdb
+  |
+  +---------------------+
+  |                     |
+  v                     v
+customers          transactions
+  |                     |
+  |                     |
+  +----------+----------+
+             |
+             v
+       customer_id
+       Common Field
+             |
+             v
+          $lookup
+             |
+             v
+       JOIN-like Query
+             |
+             v
+       Aggregation
+             |
+             +---- $match
+             |
+             +---- $lookup
+             |
+             +---- $unwind
+             |
+             +---- $group
+             |
+             +---- $project
+             |
+             +---- $sort
+             |
+             v
+       Final Bank Report
+             |
+             v
+            END
+
+
+====================================================================
+HOW TO EXECUTE EACH QUERY IN ATLAS
+====================================================================
+
+FOR SIMPLE QUERIES:
+
+1. Open MongoDB Atlas.
+2. Open Data Explorer.
+3. Select bankdb.
+4. Select customers OR transactions.
+5. Click Documents.
+6. Enter JSON in Filter.
+7. Click Find.
+8. Results appear below the Filter box.
+
+
+FOR AGGREGATION QUERIES:
+
+1. Open bankdb.
+2. Select the required collection.
+3. Click Aggregations.
+4. Click Add Stage.
+5. Select the required stage.
+6. Enter the JSON.
+7. Add the next stage.
+8. Click Run.
+9. Results appear below the pipeline.
+
+
+FOR JOIN:
+
+Use:
+
+    $lookup
+
+Example:
+
+{
+  "$lookup": {
+    "from": "customers",
+    "localField": "customer_id",
+    "foreignField": "customer_id",
+    "as": "customer"
+  }
+}
+
+
+====================================================================
+EXPERIMENT RESULT
+====================================================================
+
+The Bank Transaction Management system was successfully
+implemented using MongoDB Atlas Data Explorer.
+
+Two collections were created:
+
+    1. customers
+    2. transactions
+
+Customer and transaction data were inserted and queried using
+MongoDB filters and aggregation pipelines.
+
+Twenty queries were performed covering:
+
+    - Selection
+    - Comparison operators
+    - $in
+    - Multiple conditions
+    - Sorting
+    - SUM
+    - AVG
+    - COUNT
+    - GROUP BY
+    - JOIN-like operations using $lookup
+    - $unwind
+    - $project
+    - Complex transaction reporting
+
+The experiment demonstrates how MongoDB collections and
+aggregation pipelines can be used to perform bank transaction
+analysis similar to relational database operations.
+
+====================================================================
+END OF EXPERIMENT
+====================================================================

@@ -1,0 +1,13 @@
+# Lock files & temp files
+~$*
+*.tmp
+*.save
+*.dat
+
+# Compiled binaries
+*.o
+*.out
+*.exe
+
+# VS Code / IDE
+.vscode/

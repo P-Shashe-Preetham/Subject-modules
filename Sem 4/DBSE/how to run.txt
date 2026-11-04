@@ -1,0 +1,924 @@
+============================================================
+LIBRARY MANAGEMENT SYSTEM
+REACTJS + SPRING BOOT + MYSQL WORKBENCH + POSTMAN
+COMPLETE RUNNING GUIDE
+============================================================
+
+This guide explains exactly how to run the project in VS Code
+and test it using MySQL Workbench and Postman.
+
+============================================================
+1. SOFTWARE REQUIRED
+============================================================
+
+Install these programs first:
+
+1. Visual Studio Code
+2. Java JDK 17 or newer
+3. Maven
+4. Node.js 20 or newer
+5. MySQL Server 8.x
+6. MySQL Workbench
+7. Postman
+
+Check installation in Windows Command Prompt:
+
+java -version
+
+mvn -version
+
+node -v
+
+npm -v
+
+mysql --version
+
+If a command is not recognized, install the corresponding software
+and restart VS Code/Command Prompt.
+
+============================================================
+2. EXTRACT THE PROJECT
+============================================================
+
+1. Download:
+
+   library_react_springboot_mysql.zip
+
+2. Extract the ZIP.
+
+3. Open VS Code.
+
+4. Select:
+
+   File -> Open Folder
+
+5. Select the extracted folder:
+
+   library_react_springboot_mysql
+
+You should see:
+
+   backend
+   frontend
+   database
+   postman
+   README.md
+
+
+============================================================
+3. CREATE DATABASE USING MYSQL WORKBENCH
+============================================================
+
+1. Open MySQL Workbench.
+
+2. Open your MySQL connection.
+
+3. Open a new SQL tab.
+
+4. Execute:
+
+CREATE DATABASE IF NOT EXISTS library_db;
+
+USE library_db;
+
+5. You can also open:
+
+database/library_database.sql
+
+and execute it.
+
+IMPORTANT:
+
+The default project configuration is:
+
+Database: library_db
+Username: root
+Password: root
+Host: localhost
+Port: 3306
+
+If your MySQL root password is NOT "root", change it in:
+
+backend/src/main/resources/application.properties
+
+Change:
+
+spring.datasource.password=root
+
+to your actual MySQL password.
+
+
+============================================================
+4. VERIFY MYSQL
+============================================================
+
+In MySQL Workbench run:
+
+USE library_db;
+
+SHOW DATABASES;
+
+Initially there may be no application tables.
+
+Spring Boot will create:
+
+members
+books
+
+automatically because:
+
+spring.jpa.hibernate.ddl-auto=update
+
+
+============================================================
+5. START THE SPRING BOOT BACKEND
+============================================================
+
+Open VS Code.
+
+Select:
+
+Terminal -> New Terminal
+
+Terminal 1:
+
+cd backend
+
+Then run:
+
+mvn spring-boot:run
+
+Wait until you see something similar to:
+
+Started LibraryApplication
+
+The backend is now running at:
+
+http://localhost:8080
+
+
+============================================================
+6. CHECK BACKEND
+============================================================
+
+Open browser:
+
+http://localhost:8080/api/health
+
+Expected response:
+
+{
+  "status": "ok"
+}
+
+If you receive this response, Spring Boot is running correctly.
+
+
+============================================================
+7. CHECK DATABASE TABLES
+============================================================
+
+Go back to MySQL Workbench.
+
+Refresh:
+
+Schemas
+  ->
+library_db
+  ->
+Tables
+
+You should see:
+
+members
+books
+
+If they are not visible immediately:
+
+Right-click "Tables"
+and select:
+
+Refresh All
+
+
+============================================================
+8. START REACTJS FRONTEND
+============================================================
+
+Keep Terminal 1 running.
+
+Open another terminal in VS Code.
+
+Terminal 2:
+
+cd frontend
+
+Install packages:
+
+npm install
+
+After installation:
+
+npm run dev
+
+You should see a Vite address similar to:
+
+http://localhost:5173
+
+Open:
+
+http://localhost:5173
+
+
+============================================================
+9. REACTJS LOGIN SCREEN
+============================================================
+
+The application will display:
+
+Library Portal
+
+New member? Register
+
+First create a member.
+
+
+============================================================
+10. REGISTER A MEMBER
+============================================================
+
+In ReactJS click:
+
+New member? Register
+
+Enter:
+
+Username:
+member01
+
+Email:
+member01@example.com
+
+Password:
+StrongPass123
+
+Click:
+
+Register
+
+Expected:
+
+Registration successful. Please log in.
+
+
+============================================================
+11. LOGIN
+============================================================
+
+Enter:
+
+Username:
+member01
+
+Password:
+StrongPass123
+
+Click:
+
+Login
+
+After successful login you will see:
+
+Library Management Portal
+
+The JWT token is stored by the React application.
+
+
+============================================================
+12. VERIFY MEMBER IN MYSQL WORKBENCH
+============================================================
+
+In MySQL Workbench execute:
+
+USE library_db;
+
+SELECT * FROM members;
+
+You should see the registered user.
+
+IMPORTANT:
+
+The password will NOT be stored as plain text.
+
+You will see a BCrypt password hash.
+
+
+============================================================
+13. ADD A BOOK FROM REACTJS
+============================================================
+
+Enter:
+
+Title:
+ReactJS and Spring Boot Development
+
+ISBN:
+9781234567890
+
+Price:
+799
+
+Published Date:
+2026-01-15
+
+Description:
+A practical guide to building secure web applications
+using ReactJS and Spring Boot.
+
+Click:
+
+Add Book
+
+
+============================================================
+14. VERIFY BOOK IN MYSQL WORKBENCH
+============================================================
+
+Run:
+
+USE library_db;
+
+SELECT * FROM books;
+
+You should see the newly inserted book.
+
+
+============================================================
+15. TEST USING POSTMAN
+============================================================
+
+The project contains:
+
+postman/Library_API.postman_collection.json
+
+Open Postman.
+
+Click:
+
+Import
+
+Select:
+
+Library_API.postman_collection.json
+
+A collection named similar to:
+
+Library API - ReactJS + Spring Boot + MySQL
+
+will appear.
+
+
+============================================================
+16. POSTMAN TEST 1 - HEALTH
+============================================================
+
+Request:
+
+GET
+
+http://localhost:8080/api/health
+
+Click:
+
+Send
+
+Expected:
+
+{
+    "status": "ok"
+}
+
+
+============================================================
+17. POSTMAN TEST 2 - REGISTER
+============================================================
+
+Request:
+
+POST
+
+http://localhost:8080/api/auth/register
+
+Headers:
+
+Content-Type: application/json
+
+Body -> raw -> JSON
+
+{
+  "username": "member02",
+  "email": "member02@example.com",
+  "password": "StrongPass123"
+}
+
+Click:
+
+Send
+
+Expected:
+
+HTTP 201 Created
+
+
+============================================================
+18. POSTMAN TEST 3 - LOGIN
+============================================================
+
+Request:
+
+POST
+
+http://localhost:8080/api/auth/login
+
+Body:
+
+{
+  "username": "member02",
+  "password": "StrongPass123"
+}
+
+Click:
+
+Send
+
+Expected:
+
+{
+  "accessToken": "eyJ....",
+  "tokenType": "Bearer"
+}
+
+The supplied Postman collection automatically stores the token.
+
+============================================================
+19. POSTMAN TEST 4 - ADD BOOK
+============================================================
+
+Request:
+
+POST
+
+http://localhost:8080/api/books
+
+Authorization:
+
+Bearer Token
+
+Token:
+
+{{token}}
+
+Body:
+
+{
+  "title": "Modern Java Programming",
+  "isbn": "9781234567891",
+  "price": 650,
+  "publishedDate": "2026-02-10",
+  "description": "Modern Java programming and backend development."
+}
+
+Click:
+
+Send
+
+Expected:
+
+HTTP 200/201 successful response containing the book.
+
+
+============================================================
+20. POSTMAN TEST 5 - SEARCH BOOKS
+============================================================
+
+Request:
+
+GET
+
+http://localhost:8080/api/books/search?q=Java%20backend&limit=10
+
+Authorization:
+
+Bearer Token
+
+Token:
+
+{{token}}
+
+Click:
+
+Send
+
+The backend returns books ranked by semantic similarity.
+
+
+============================================================
+21. TEST VALIDATION - WRONG ISBN
+============================================================
+
+POST:
+
+http://localhost:8080/api/books
+
+Use:
+
+{
+  "title": "Test Book",
+  "isbn": "12345",
+  "price": 500,
+  "publishedDate": "2026-01-01",
+  "description": "Test"
+}
+
+Expected:
+
+HTTP 400 Bad Request
+
+Reason:
+
+ISBN must contain exactly 13 digits.
+
+
+============================================================
+22. TEST VALIDATION - NEGATIVE PRICE
+============================================================
+
+Use:
+
+{
+  "title": "Test Book",
+  "isbn": "9781111111111",
+  "price": -100,
+  "publishedDate": "2026-01-01",
+  "description": "Test"
+}
+
+Expected:
+
+HTTP 400 Bad Request
+
+Reason:
+
+Price must be positive.
+
+
+============================================================
+23. TEST VALIDATION - FUTURE DATE
+============================================================
+
+Use a future date such as:
+
+2099-01-01
+
+Example:
+
+{
+  "title": "Future Book",
+  "isbn": "9782222222222",
+  "price": 500,
+  "publishedDate": "2099-01-01",
+  "description": "Test"
+}
+
+Expected:
+
+HTTP 400 Bad Request
+
+Reason:
+
+publishedDate cannot be in the future.
+
+
+============================================================
+24. TEST SECURITY
+============================================================
+
+Try:
+
+GET
+
+http://localhost:8080/api/books/search?q=java
+
+WITHOUT Authorization.
+
+Expected:
+
+401 Unauthorized
+
+This proves that the book API is member-only.
+
+
+============================================================
+25. TEST BACKGROUND AUDIT LOG
+============================================================
+
+After adding a book, check:
+
+backend/logs/book_events.txt
+
+You should find an entry similar to:
+
+2026-08-31T... | New Book Added | id=1 |
+title=ReactJS and Spring Boot Development | member=member01
+
+The audit task runs asynchronously.
+
+
+============================================================
+26. COMPLETE SYSTEM FLOW
+============================================================
+
+MySQL Workbench
+       |
+       v
+library_db
+       |
+       v
+Spring Boot
+       |
+       +---- JWT Authentication
+       |
+       +---- BCrypt Password Hashing
+       |
+       +---- Validation
+       |
+       +---- JPA / Hibernate
+       |
+       +---- Background Audit Task
+       |
+       v
+ReactJS
+       |
+       v
+User Interface
+
+
+Postman
+   |
+   +---- Register
+   |
+   +---- Login
+   |
+   +---- JWT
+   |
+   +---- Add Book
+   |
+   +---- Search
+   |
+   +---- Validation Testing
+
+
+============================================================
+27. TWO VS CODE TERMINALS
+============================================================
+
+KEEP BOTH TERMINALS RUNNING.
+
+TERMINAL 1:
+
+cd backend
+mvn spring-boot:run
+
+
+TERMINAL 2:
+
+cd frontend
+npm install
+npm run dev
+
+
+Backend:
+
+http://localhost:8080
+
+Frontend:
+
+http://localhost:5173
+
+
+============================================================
+28. IF MYSQL PASSWORD IS DIFFERENT
+============================================================
+
+Open:
+
+backend/src/main/resources/application.properties
+
+Example:
+
+spring.datasource.username=root
+spring.datasource.password=MyPassword123
+
+Save the file.
+
+Restart Spring Boot:
+
+mvn spring-boot:run
+
+
+============================================================
+29. COMMON ERRORS
+============================================================
+
+ERROR 1:
+
+"Communications link failure"
+
+Meaning:
+
+Spring Boot cannot connect to MySQL.
+
+Check:
+
+1. MySQL Server is running.
+2. Port is 3306.
+3. Username/password are correct.
+4. library_db exists.
+
+
+ERROR 2:
+
+"Access denied for user 'root'"
+
+Meaning:
+
+Wrong MySQL password.
+
+Correct:
+
+spring.datasource.password
+
+
+ERROR 3:
+
+"Port 8080 already in use"
+
+Run:
+
+netstat -ano | findstr :8080
+
+Stop the process or change:
+
+server.port=8081
+
+
+ERROR 4:
+
+"Port 5173 already in use"
+
+Vite may select another port automatically.
+
+Open the URL displayed in Terminal.
+
+
+ERROR 5:
+
+"mvn is not recognized"
+
+Install Maven and add Maven's bin directory to PATH.
+
+Restart VS Code.
+
+
+ERROR 6:
+
+"npm is not recognized"
+
+Install Node.js and restart VS Code.
+
+
+ERROR 7:
+
+React cannot connect to backend
+
+Check that:
+
+Spring Boot is running
+at:
+
+http://localhost:8080
+
+and React is running
+at:
+
+http://localhost:5173
+
+
+============================================================
+30. RECOMMENDED TEST ORDER
+============================================================
+
+DO NOT randomly test APIs.
+
+Follow this exact sequence:
+
+STEP 1
+MySQL Workbench
+Create library_db
+
+STEP 2
+Spring Boot
+mvn spring-boot:run
+
+STEP 3
+Browser
+http://localhost:8080/api/health
+
+STEP 4
+MySQL Workbench
+Verify members/books tables
+
+STEP 5
+ReactJS
+npm install
+npm run dev
+
+STEP 6
+ReactJS
+Register
+
+STEP 7
+ReactJS
+Login
+
+STEP 8
+ReactJS
+Add Book
+
+STEP 9
+MySQL Workbench
+SELECT * FROM books;
+
+STEP 10
+Postman
+Health
+
+STEP 11
+Postman
+Register
+
+STEP 12
+Postman
+Login
+
+STEP 13
+Postman
+Add Book
+
+STEP 14
+Postman
+Search
+
+STEP 15
+Postman
+Validation tests
+
+STEP 16
+Postman
+Unauthorized security test
+
+
+============================================================
+31. FINAL PROJECT COMPONENTS
+============================================================
+
+Frontend:
+ReactJS + Vite
+
+Backend:
+Spring Boot
+
+Security:
+Spring Security + JWT + BCrypt
+
+Database:
+MySQL 8
+
+Database Tool:
+MySQL Workbench
+
+API Testing:
+Postman
+
+ORM:
+Spring Data JPA + Hibernate
+
+Background Processing:
+Spring @Async
+
+Validation:
+Jakarta Bean Validation
+
+============================================================
+END OF GUIDE
+============================================================

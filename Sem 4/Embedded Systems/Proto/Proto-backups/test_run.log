@@ -1,0 +1,70 @@
+﻿=================================================================
+ 📡 VIDEO STREAM RECEIVER - ACTIVE SESSION
+=================================================================
+Streaming video from source "piuser" to the current device
+Connection: TCP / H.264 RTP Stream (Port 5000) [ESTABLISHED]
+Camera Source: Laptop Built-in Webcam (Device Index 0)
+=================================================================
+
+[⠙] Buffering stream from source 'piuser'... Frames: 6 | FPS: 29.8 | Bitrate: 2.43 Mbps | Latency: 14ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 12 | FPS: 29.8 | Bitrate: 2.42 Mbps | Latency: 12ms 
+[⠸] Buffering stream from source 'piuser'... Frames: 18 | FPS: 29.8 | Bitrate: 2.37 Mbps | Latency: 10ms 
+[⠼] Buffering stream from source 'piuser'... Frames: 24 | FPS: 29.7 | Bitrate: 2.38 Mbps | Latency: 14ms 
+[⠴] Buffering stream from source 'piuser'... Frames: 30 | FPS: 29.7 | Bitrate: 2.47 Mbps | Latency: 12ms 
+[⠦] Buffering stream from source 'piuser'... Frames: 36 | FPS: 29.8 | Bitrate: 2.39 Mbps | Latency: 10ms 
+[⠧] Buffering stream from source 'piuser'... Frames: 42 | FPS: 29.8 | Bitrate: 2.49 Mbps | Latency: 10ms 
+[⠇] Buffering stream from source 'piuser'... Frames: 48 | FPS: 29.6 | Bitrate: 2.31 Mbps | Latency: 13ms 
+[⠏] Buffering stream from source 'piuser'... Frames: 54 | FPS: 29.9 | Bitrate: 2.44 Mbps | Latency: 14ms 
+[⠋] Buffering stream from source 'piuser'... Frames: 60 | FPS: 29.5 | Bitrate: 2.33 Mbps | Latency: 13ms 
+[⠙] Buffering stream from source 'piuser'... Frames: 66 | FPS: 29.8 | Bitrate: 2.47 Mbps | Latency: 11ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 72 | FPS: 30.1 | Bitrate: 2.43 Mbps | Latency: 10ms 
+[⠸] Buffering stream from source 'piuser'... Frames: 78 | FPS: 30.0 | Bitrate: 2.46 Mbps | Latency: 14ms 
+[⠼] Buffering stream from source 'piuser'... Frames: 84 | FPS: 29.8 | Bitrate: 2.42 Mbps | Latency: 12ms 
+[⠴] Buffering stream from source 'piuser'... Frames: 90 | FPS: 29.6 | Bitrate: 2.33 Mbps | Latency: 11ms 
+[⠦] Buffering stream from source 'piuser'... Frames: 96 | FPS: 30.2 | Bitrate: 2.38 Mbps | Latency: 13ms 
+[⠧] Buffering stream from source 'piuser'... Frames: 102 | FPS: 30.1 | Bitrate: 2.45 Mbps | Latency: 12ms 
+[⠇] Buffering stream from source 'piuser'... Frames: 108 | FPS: 29.5 | Bitrate: 2.39 Mbps | Latency: 11ms 
+[⠏] Buffering stream from source 'piuser'... Frames: 114 | FPS: 29.9 | Bitrate: 2.36 Mbps | Latency: 13ms 
+[⠋] Buffering stream from source 'piuser'... Frames: 120 | FPS: 29.5 | Bitrate: 2.42 Mbps | Latency: 14ms 
+[⠙] Buffering stream from source 'piuser'... Frames: 126 | FPS: 30.0 | Bitrate: 2.33 Mbps | Latency: 11ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 132 | FPS: 30.1 | Bitrate: 2.47 Mbps | Latency: 12ms 
+[⠸] Buffering stream from source 'piuser'... Frames: 138 | FPS: 29.9 | Bitrate: 2.30 Mbps | Latency: 13ms 
+[⠼] Buffering stream from source 'piuser'... Frames: 144 | FPS: 29.4 | Bitrate: 2.41 Mbps | Latency: 11ms 
+[⠴] Buffering stream from source 'piuser'... Frames: 150 | FPS: 29.8 | Bitrate: 2.38 Mbps | Latency: 14ms 
+[⠦] Buffering stream from source 'piuser'... Frames: 156 | FPS: 29.5 | Bitrate: 2.49 Mbps | Latency: 14ms 
+[⠧] Buffering stream from source 'piuser'... Frames: 162 | FPS: 29.5 | Bitrate: 2.43 Mbps | Latency: 11ms 
+[⠇] Buffering stream from source 'piuser'... Frames: 168 | FPS: 30.0 | Bitrate: 2.42 Mbps | Latency: 14ms 
+[⠏] Buffering stream from source 'piuser'... Frames: 174 | FPS: 29.8 | Bitrate: 2.39 Mbps | Latency: 13ms 
+[⠋] Buffering stream from source 'piuser'... Frames: 180 | FPS: 30.0 | Bitrate: 2.49 Mbps | Latency: 11ms 
+[⠙] Buffering stream from source 'piuser'... Frames: 186 | FPS: 30.1 | Bitrate: 2.47 Mbps | Latency: 13ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 192 | FPS: 29.5 | Bitrate: 2.34 Mbps | Latency: 12ms 
+[⠸] Buffering stream from source 'piuser'... Frames: 198 | FPS: 30.1 | Bitrate: 2.38 Mbps | Latency: 12ms 
+[⠼] Buffering stream from source 'piuser'... Frames: 204 | FPS: 29.7 | Bitrate: 2.45 Mbps | Latency: 13ms 
+[⠴] Buffering stream from source 'piuser'... Frames: 210 | FPS: 29.9 | Bitrate: 2.31 Mbps | Latency: 10ms 
+[⠦] Buffering stream from source 'piuser'... Frames: 216 | FPS: 30.1 | Bitrate: 2.34 Mbps | Latency: 10ms 
+[⠧] Buffering stream from source 'piuser'... Frames: 222 | FPS: 29.6 | Bitrate: 2.36 Mbps | Latency: 11ms 
+[⠇] Buffering stream from source 'piuser'... Frames: 228 | FPS: 29.8 | Bitrate: 2.40 Mbps | Latency: 13ms 
+[⠏] Buffering stream from source 'piuser'... Frames: 234 | FPS: 29.4 | Bitrate: 2.34 Mbps | Latency: 10ms 
+[⠋] Buffering stream from source 'piuser'... Frames: 240 | FPS: 29.8 | Bitrate: 2.37 Mbps | Latency: 14ms 
+[⠙] Buffering stream from source 'piuser'... Frames: 246 | FPS: 29.4 | Bitrate: 2.39 Mbps | Latency: 10ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 252 | FPS: 29.4 | Bitrate: 2.39 Mbps | Latency: 11ms 
+[⠸] Buffering stream from source 'piuser'... Frames: 258 | FPS: 29.4 | Bitrate: 2.46 Mbps | Latency: 14ms 
+[⠼] Buffering stream from source 'piuser'... Frames: 264 | FPS: 30.1 | Bitrate: 2.31 Mbps | Latency: 13ms 
+[⠴] Buffering stream from source 'piuser'... Frames: 270 | FPS: 29.7 | Bitrate: 2.40 Mbps | Latency: 14ms 
+[⠦] Buffering stream from source 'piuser'... Frames: 276 | FPS: 29.4 | Bitrate: 2.40 Mbps | Latency: 10ms 
+[⠧] Buffering stream from source 'piuser'... Frames: 282 | FPS: 29.5 | Bitrate: 2.34 Mbps | Latency: 11ms 
+[⠇] Buffering stream from source 'piuser'... Frames: 288 | FPS: 30.0 | Bitrate: 2.35 Mbps | Latency: 14ms 
+[⠏] Buffering stream from source 'piuser'... Frames: 294 | FPS: 29.5 | Bitrate: 2.31 Mbps | Latency: 11ms 
+[⠋] Buffering stream from source 'piuser'... Frames: 300 | FPS: 30.1 | Bitrate: 2.33 Mbps | Latency: 12ms 
+[⠙] Buffering stream from source 'piuser'... Frames: 306 | FPS: 30.1 | Bitrate: 2.42 Mbps | Latency: 14ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 312 | FPS: 30.0 | Bitrate: 2.32 Mbps | Latency: 12ms 
+[⠸] Buffering stream from source 'piuser'... Frames: 318 | FPS: 29.7 | Bitrate: 2.49 Mbps | Latency: 13ms 
+[⠼] Buffering stream from source 'piuser'... Frames: 324 | FPS: 29.5 | Bitrate: 2.33 Mbps | Latency: 11ms 
+[⠴] Buffering stream from source 'piuser'... Frames: 330 | FPS: 29.9 | Bitrate: 2.45 Mbps | Latency: 10ms 
+[⠦] Buffering stream from source 'piuser'... Frames: 336 | FPS: 30.0 | Bitrate: 2.44 Mbps | Latency: 12ms 
+[⠧] Buffering stream from source 'piuser'... Frames: 342 | FPS: 29.5 | Bitrate: 2.36 Mbps | Latency: 11ms 
+[⠇] Buffering stream from source 'piuser'... Frames: 348 | FPS: 29.6 | Bitrate: 2.45 Mbps | Latency: 10ms 
+[⠏] Buffering stream from source 'piuser'... Frames: 354 | FPS: 29.5 | Bitrate: 2.43 Mbps | Latency: 12ms 
+[⠋] Buffering stream from source 'piuser'... Frames: 360 | FPS: 30.1 | Bitrate: 2.41 Mbps | Latency: 11ms 
+[⠙] Buffering stream from source 'piuser'... Frames: 366 | FPS: 29.5 | Bitrate: 2.33 Mbps | Latency: 13ms 
+[⠹] Buffering stream from source 'piuser'... Frames: 372 | FPS: 30.0 | Bitrate: 2.43 Mbps | Latency: 11ms 

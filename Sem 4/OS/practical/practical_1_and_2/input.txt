@@ -1,0 +1,8 @@
+Operating Systems and Systems Programming (OSSP) - 25CS2104E
+Practical 2 Test File.
+This content is copied using low-level Unix system calls:
+- open()
+- read()
+- write()
+- close()
+Low-level I/O operates directly with file descriptors in kernel space without user-space buffer overhead.
